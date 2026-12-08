@@ -1,0 +1,20 @@
+{
+  "hard100": "a6b00d5a83ba39f0da375ca6a73bd27d2c4d23afa23f99670893aca302ec2db2",
+  "splits": {
+    "train": {
+      "sha256": "b8d2b11c0647a14f9311d404c2e2989ba909313765518f8939dd1e46d4dbed61",
+      "cases": 408,
+      "groups": 24
+    },
+    "guide": {
+      "sha256": "5d8a4fd7ea6c42bac01244a1252306418ed38c0bd14c70391a31c0a32ce53bfa",
+      "cases": 80,
+      "groups": 16
+    },
+    "held": {
+      "sha256": "668e8a7c380341e13694794e42d1ec53f723155d597b67eb0de8a51f26652c38",
+      "cases": 136,
+      "groups": 8
+    }
+  }
+}

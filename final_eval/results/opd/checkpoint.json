@@ -1,0 +1,8 @@
+{
+  "base": "Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "dtype": "bf16",
+  "gpu": "NVIDIA L40",
+  "adapter_sha256": "cc93ee1d8c1c1a75ba6669c5ae3d1b7ba6d430109c48b65f6a5bdeb143f7b972",
+  "adapter_config_sha256": "239e5e65a6581e4c763979957e667f1cb76bf4da298fdfc2ad58e377bd91db60"
+}

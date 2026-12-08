@@ -1,0 +1,38 @@
+{
+  "checkpoint": {
+    "base": "Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "dtype": "bf16",
+    "gpu": "NVIDIA L40",
+    "adapter_sha256": "42bc8801f6e6678fad36730f8c3e268e4037d54c02edf846afa84b471db28cf7",
+    "adapter_config_sha256": "c0b376176e9567223a5dbb7b298f03ace6291ac94fae20fca66502fbdd39c506"
+  },
+  "files": {
+    "policy.py": "238e5a42528c844dec650ab2900d15cfbae1da392596c7f60ce442501c52e695",
+    "return_store.py": "d945af14706b97ebf9cfd18e3c287a7daa8c00e76e8363b008d6be9a5631bd1e",
+    "returns_api.py": "3023c71ccc9219f3e9fa286a7fd2bb57a8804b09d5c8ebca14daa4718446f6e0",
+    "multi_orders.py": "e071f60d850819d4d1bc37e22c5ce26bc9ec3d8b8efa6609faa3fc7274bd1bd5",
+    "candidate_tool.py": "4ce7d96ab74962943a2c5c75d76b9d4257ff240a4a69759fc211f2e8c27c9f90",
+    "demo.py": "38929e918d11bd316f5e55c5cd878ffcd4e6cda1487c52146f477b30854ac739",
+    "chat_agent.py": "3258a48992b548cd887224bf550e8429859ee0ad314b9f4b0222233c479153e4",
+    "hard100/scenes.py": "29859be69ee6c87cd7a46ba498a1660277da9ef7bc62d5da296b05727af48e98",
+    "dialog_eval/run.py": "47fd1d4f31f53402e371b27256973be4ece8e54bc1086201169044d0c44cd071",
+    "final_eval/common.py": "782c9da7c4a18712703d54dfbe466add74d882b6ddb7a2f9c6591d1f8425c784",
+    "final_eval/worker.py": "dc3060df00a2c1df829a234f629c990203c1779b59020a2448b19b2ffd4d29d6",
+    "final_eval/blind_pairs.py": "2d47b65148434fc4b02674c687d712393e82689614c56abfcca745552872137b",
+    "final_eval/blind_pairs_v1.json": "0c75b1e621e90d26f7fcaeffa0f8300fb2dcfed09a2e71800fd56295062130e1",
+    "requirements.txt": "9cd3649234cb7dec5ff0efb93f4a9d617086f2cfedd5c05e679ba41ceae7fe86",
+    "final_eval/blind_v1_source/candidate_tool.py": "4b090de94b7f470796dc41d00a0e9351c943bf180a7f1080461ddf3f0929a6fc",
+    "final_eval/paired_repair.py": "1f7ae5999c966f202ff23a1de8d8e246bbf25602f92a6493871f4cc27ff156e4",
+    "final_eval/blind_pairs_v2.json": "89ec9bcc91f096e50de84c432a59332f86fa49b5f6a1317b7680cb2e17e9c457",
+    "final_eval/results/paired-repair-v2/checkpoint.json": "2b8b6204bcef37bc43cfd2838b859f3e8544c86fae284251c484049cf2d7828e",
+    "final_eval/results/paired-repair-v2/fresh-after.json": "ef3ebefbf44f9468a80266f66d0d797188254024bff58fe81b5d6725f3311602",
+    "final_eval/results/paired-repair-v2/fresh-before.json": "242d9e58acc1c501fdafbbdfe850140d71acc6029dce514e5cc4265bc34f0878",
+    "final_eval/results/paired-repair-v2/prompts.jsonl": "95416064ce91642023001f02eaf10d7b4365f4c8285379853f7e248c24523683",
+    "final_eval/results/paired-repair-v2/regression.json": "6b30345d2131390695696a13e9dc602b941344a5e53d8be08a4a06acb73fc998",
+    "final_eval/results/blind-pairs-v1/checkpoint.json": "2b8b6204bcef37bc43cfd2838b859f3e8544c86fae284251c484049cf2d7828e",
+    "final_eval/results/blind-pairs-v1/prompts.jsonl": "8478c6df1180fd8dd344794fc21d5647c2930ffe80f0c2382ed40e1cd26757b3",
+    "final_eval/results/blind-pairs-v1/tasks.json": "dede5f5f9a1fea5bf74ea341384b03ee1612abca43dd4507ae21ea3d9db212e9",
+    "order_import.py": "319c8213631def7c5f1960530fccdf995be3647859e65fed37d27bd11f010ca1"
+  }
+}

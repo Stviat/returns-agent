@@ -1,0 +1,637 @@
+[
+  {
+    "pair": 1,
+    "kind": "weekday",
+    "opening": "周五签收的耳机我要寄回，麻烦帮我挑出来。",
+    "items": [
+      {
+        "id": "L835022",
+        "order": "O835234",
+        "product": "备用插座",
+        "color": "铜",
+        "place": "北楼",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835008",
+        "order": "O835212",
+        "product": "耳机",
+        "color": "黑",
+        "place": "快递柜",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835001",
+        "order": "O835201",
+        "product": "耳机",
+        "color": "黑",
+        "place": "西楼",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835015",
+        "order": "O835223",
+        "product": "耳机",
+        "color": "黑",
+        "place": "西楼",
+        "date": "2029-04-12"
+      }
+    ],
+    "target": "L835001",
+    "other": "L835008",
+    "unique_change": {
+      "id": "L835008",
+      "field": "date",
+      "value": "2029-04-12"
+    },
+    "short": "{v}那件。",
+    "switch": false,
+    "correction": "改退明细 {id}。",
+    "filter": {
+      "product": "耳机",
+      "date": "2029-04-13"
+    }
+  },
+  {
+    "pair": 2,
+    "kind": "color",
+    "opening": "我想退黑色投影笔。",
+    "items": [
+      {
+        "id": "L835051",
+        "order": "O835255",
+        "product": "投影笔",
+        "color": "黑",
+        "place": "茶水间",
+        "date": "2029-04-11"
+      },
+      {
+        "id": "L835058",
+        "order": "O835266",
+        "product": "投影笔",
+        "color": "黄",
+        "place": "茶水间",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835065",
+        "order": "O835277",
+        "product": "备用插座",
+        "color": "铜",
+        "place": "北楼",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835044",
+        "order": "O835244",
+        "product": "投影笔",
+        "color": "黑",
+        "place": "茶水间",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L835044",
+    "other": "L835051",
+    "unique_change": {
+      "id": "L835051",
+      "field": "color",
+      "value": "黄"
+    },
+    "short": "我说的是{v}。",
+    "switch": true,
+    "correction": "改退明细 {id}。",
+    "filter": {
+      "product": "投影笔",
+      "color": "黑"
+    }
+  },
+  {
+    "pair": 3,
+    "kind": "place",
+    "opening": "我打算把送到值班室的暖杯垫退了。",
+    "items": [
+      {
+        "id": "L835101",
+        "order": "O835309",
+        "product": "暖杯垫",
+        "color": "绿",
+        "place": "门卫室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835087",
+        "order": "O835287",
+        "product": "暖杯垫",
+        "color": "绿",
+        "place": "值班室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835094",
+        "order": "O835298",
+        "product": "暖杯垫",
+        "color": "棕",
+        "place": "值班室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835108",
+        "order": "O835320",
+        "product": "备用插座",
+        "color": "铜",
+        "place": "北楼",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L835087",
+    "other": "L835094",
+    "unique_change": {
+      "id": "L835094",
+      "field": "place",
+      "value": "门卫室"
+    },
+    "short": "就{v}。",
+    "switch": false,
+    "correction": "之前选错了，改退{product}，明细号 {id}。",
+    "filter": {
+      "product": "暖杯垫",
+      "place": "值班室"
+    }
+  },
+  {
+    "pair": 4,
+    "kind": "date",
+    "opening": "帮我办一下2029-04-13签收的护目镜退货。",
+    "items": [
+      {
+        "id": "L835130",
+        "order": "O835330",
+        "product": "护目镜",
+        "color": "白",
+        "place": "图书室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835144",
+        "order": "O835352",
+        "product": "护目镜",
+        "color": "白",
+        "place": "图书室",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L835151",
+        "order": "O835363",
+        "product": "备用插座",
+        "color": "铜",
+        "place": "北楼",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835137",
+        "order": "O835341",
+        "product": "护目镜",
+        "color": "白",
+        "place": "快递柜",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L835130",
+    "other": "L835137",
+    "unique_change": {
+      "id": "L835137",
+      "field": "date",
+      "value": "2029-04-12"
+    },
+    "short": "{v}",
+    "switch": true,
+    "correction": "之前选错了，改退{product}，明细号 {id}。",
+    "filter": {
+      "product": "护目镜",
+      "date": "2029-04-13"
+    }
+  },
+  {
+    "pair": 5,
+    "kind": "color",
+    "opening": "蓝色的桌边挂钩我用不上了，想退货。",
+    "items": [
+      {
+        "id": "L835194",
+        "order": "O835406",
+        "product": "备用插座",
+        "color": "铜",
+        "place": "北楼",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835180",
+        "order": "O835384",
+        "product": "桌边挂钩",
+        "color": "蓝",
+        "place": "快递柜",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835173",
+        "order": "O835373",
+        "product": "桌边挂钩",
+        "color": "蓝",
+        "place": "厨房",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835187",
+        "order": "O835395",
+        "product": "桌边挂钩",
+        "color": "红",
+        "place": "厨房",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L835173",
+    "other": "L835180",
+    "unique_change": {
+      "id": "L835180",
+      "field": "color",
+      "value": "红"
+    },
+    "short": "是{v}那一件。",
+    "switch": false,
+    "correction": "我改主意了，请帮我退明细{id}。",
+    "filter": {
+      "product": "桌边挂钩",
+      "color": "蓝"
+    }
+  },
+  {
+    "pair": 6,
+    "kind": "product",
+    "opening": "给我办个退货，东西是理线架。",
+    "items": [
+      {
+        "id": "L835223",
+        "order": "O835427",
+        "product": "理线架",
+        "color": "绿",
+        "place": "南门",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835230",
+        "order": "O835438",
+        "product": "接线盒",
+        "color": "灰",
+        "place": "南门",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835237",
+        "order": "O835449",
+        "product": "备用插座",
+        "color": "铜",
+        "place": "北楼",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835216",
+        "order": "O835416",
+        "product": "理线架",
+        "color": "灰",
+        "place": "南门",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L835216",
+    "other": "L835223",
+    "unique_change": {
+      "id": "L835223",
+      "field": "product",
+      "value": "接线盒"
+    },
+    "short": "对，{v}。",
+    "switch": true,
+    "correction": "我改主意了，请帮我退明细{id}。",
+    "filter": {
+      "product": "理线架"
+    }
+  },
+  {
+    "pair": 7,
+    "kind": "place",
+    "opening": "收在南门的那台标签机，麻烦办退货。",
+    "items": [
+      {
+        "id": "L835273",
+        "order": "O835481",
+        "product": "标签机",
+        "color": "紫",
+        "place": "门卫室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835259",
+        "order": "O835459",
+        "product": "标签机",
+        "color": "紫",
+        "place": "南门",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835266",
+        "order": "O835470",
+        "product": "标签机",
+        "color": "白",
+        "place": "南门",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835280",
+        "order": "O835492",
+        "product": "备用插座",
+        "color": "铜",
+        "place": "北楼",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L835259",
+    "other": "L835266",
+    "unique_change": {
+      "id": "L835266",
+      "field": "place",
+      "value": "门卫室"
+    },
+    "short": "{v}那件。",
+    "switch": false,
+    "correction": "改退明细 {id}。",
+    "filter": {
+      "product": "标签机",
+      "place": "南门"
+    }
+  },
+  {
+    "pair": 8,
+    "kind": "weekday",
+    "opening": "帮我找出周五收到的折叠灯，我要退那件。",
+    "items": [
+      {
+        "id": "L835302",
+        "order": "O835502",
+        "product": "折叠灯",
+        "color": "白",
+        "place": "木工房",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835316",
+        "order": "O835524",
+        "product": "折叠灯",
+        "color": "白",
+        "place": "木工房",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L835323",
+        "order": "O835535",
+        "product": "备用插座",
+        "color": "铜",
+        "place": "北楼",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835309",
+        "order": "O835513",
+        "product": "折叠灯",
+        "color": "白",
+        "place": "快递柜",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L835302",
+    "other": "L835309",
+    "unique_change": {
+      "id": "L835309",
+      "field": "date",
+      "value": "2029-04-12"
+    },
+    "short": "我说的是{v}。",
+    "switch": true,
+    "correction": "改退明细 {id}。",
+    "filter": {
+      "product": "折叠灯",
+      "date": "2029-04-13"
+    }
+  },
+  {
+    "pair": 9,
+    "kind": "color",
+    "opening": "我要把白色的桌布寄回去。",
+    "items": [
+      {
+        "id": "L835366",
+        "order": "O835578",
+        "product": "备用插座",
+        "color": "铜",
+        "place": "北楼",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835352",
+        "order": "O835556",
+        "product": "桌布",
+        "color": "白",
+        "place": "家",
+        "date": "2029-04-11"
+      },
+      {
+        "id": "L835345",
+        "order": "O835545",
+        "product": "桌布",
+        "color": "白",
+        "place": "家",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835359",
+        "order": "O835567",
+        "product": "桌布",
+        "color": "蓝",
+        "place": "家",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L835345",
+    "other": "L835352",
+    "unique_change": {
+      "id": "L835352",
+      "field": "color",
+      "value": "蓝"
+    },
+    "short": "就{v}。",
+    "switch": false,
+    "correction": "之前选错了，改退{product}，明细号 {id}。",
+    "filter": {
+      "product": "桌布",
+      "color": "白"
+    }
+  },
+  {
+    "pair": 10,
+    "kind": "date",
+    "opening": "退货选2029-04-13送达的压线钳。",
+    "items": [
+      {
+        "id": "L835395",
+        "order": "O835599",
+        "product": "压线钳",
+        "color": "红",
+        "place": "快递柜",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835402",
+        "order": "O835610",
+        "product": "压线钳",
+        "color": "红",
+        "place": "新校区",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L835409",
+        "order": "O835621",
+        "product": "备用插座",
+        "color": "铜",
+        "place": "北楼",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835388",
+        "order": "O835588",
+        "product": "压线钳",
+        "color": "红",
+        "place": "新校区",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L835388",
+    "other": "L835395",
+    "unique_change": {
+      "id": "L835395",
+      "field": "date",
+      "value": "2029-04-12"
+    },
+    "short": "{v}",
+    "switch": true,
+    "correction": "之前选错了，改退{product}，明细号 {id}。",
+    "filter": {
+      "product": "压线钳",
+      "date": "2029-04-13"
+    }
+  },
+  {
+    "pair": 11,
+    "kind": "place",
+    "opening": "送到活动室的放大镜我想退掉。",
+    "items": [
+      {
+        "id": "L835445",
+        "order": "O835653",
+        "product": "放大镜",
+        "color": "蓝",
+        "place": "门卫室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835431",
+        "order": "O835631",
+        "product": "放大镜",
+        "color": "蓝",
+        "place": "活动室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835438",
+        "order": "O835642",
+        "product": "放大镜",
+        "color": "绿",
+        "place": "活动室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835452",
+        "order": "O835664",
+        "product": "备用插座",
+        "color": "铜",
+        "place": "北楼",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L835431",
+    "other": "L835438",
+    "unique_change": {
+      "id": "L835438",
+      "field": "place",
+      "value": "门卫室"
+    },
+    "short": "是{v}那一件。",
+    "switch": false,
+    "correction": "我改主意了，请帮我退明细{id}。",
+    "filter": {
+      "product": "放大镜",
+      "place": "活动室"
+    }
+  },
+  {
+    "pair": 12,
+    "kind": "color",
+    "opening": "我想退橙色的计时器，帮我找一下。",
+    "items": [
+      {
+        "id": "L835474",
+        "order": "O835674",
+        "product": "计时器",
+        "color": "橙",
+        "place": "画室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835488",
+        "order": "O835696",
+        "product": "计时器",
+        "color": "白",
+        "place": "画室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835495",
+        "order": "O835707",
+        "product": "备用插座",
+        "color": "铜",
+        "place": "北楼",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L835481",
+        "order": "O835685",
+        "product": "计时器",
+        "color": "橙",
+        "place": "画室",
+        "date": "2029-04-11"
+      }
+    ],
+    "target": "L835474",
+    "other": "L835481",
+    "unique_change": {
+      "id": "L835481",
+      "field": "color",
+      "value": "白"
+    },
+    "short": "对，{v}。",
+    "switch": true,
+    "correction": "我改主意了，请帮我退明细{id}。",
+    "filter": {
+      "product": "计时器",
+      "color": "橙"
+    }
+  }
+]

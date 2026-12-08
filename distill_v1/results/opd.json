@@ -1,0 +1,1 @@
+{"stage": "opd", "rows": 30, "steps": 8, "action_tokens": 397, "seconds": 10.184069816023111, "trainable": 1605632, "peak_gib": 19.930877208709717, "peft": "0.18.1", "torch": "2.11.0+cu128", "transformers": "5.17.0", "gpu": "NVIDIA L40", "seed": 12791}

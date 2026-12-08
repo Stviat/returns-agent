@@ -1,0 +1,1691 @@
+[
+  {
+    "pair": 1,
+    "arm": "unique",
+    "owner": "blind-v1-01-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "周五签收的耳机我要寄回，麻烦帮我挑出来。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"耳机\",\"颜色\":\"黑\",\"地址\":\"家\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835001",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "耳机",
+            "签收星期": "周五"
+          },
+          "candidates": [
+            "L835001"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L835001",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835001"
+    ],
+    "receipts": [
+      "000584be6d33404689d6ed2c0f56c19f"
+    ]
+  },
+  {
+    "pair": 1,
+    "arm": "double",
+    "owner": "blind-v1-01-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "周五签收的耳机我要寄回，麻烦帮我挑出来。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"耳机\",\"颜色\":\"黑\",\"地址\":\"家\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是快递柜、西楼中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "耳机",
+            "签收星期": "周五"
+          },
+          "candidates": [
+            "L835008",
+            "L835001"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "西楼那件。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835001",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "耳机",
+            "签收星期": "周五",
+            "地址": "西楼"
+          },
+          "candidates": [
+            "L835001"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L835001",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835001"
+    ],
+    "receipts": [
+      "575d20afa9684017ac2c3ec8aeb3e1cd"
+    ]
+  },
+  {
+    "pair": 2,
+    "arm": "unique",
+    "owner": "blind-v1-02-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "我想退黑色投影笔。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"投影笔\",\"颜色\":\"黑\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835044",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "黑",
+            "商品": "投影笔"
+          },
+          "candidates": [
+            "L835044"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "改退明细 L835051。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835051",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L835051"
+          },
+          "candidates": [
+            "L835051"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L835051",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835051"
+    ],
+    "receipts": [
+      "9e6ad0b84b954b6e9cb41979d0f920ff"
+    ]
+  },
+  {
+    "pair": 2,
+    "arm": "double",
+    "owner": "blind-v1-02-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "我想退黑色投影笔。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"投影笔\",\"颜色\":\"黑\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对签收，你指的是2029-04-11、2029-04-13中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "黑",
+            "商品": "投影笔"
+          },
+          "candidates": [
+            "L835051",
+            "L835044"
+          ],
+          "ask_field": "签收",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "我说的是2029-04-13。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835044",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "黑",
+            "商品": "投影笔",
+            "签收": "2029-04-13"
+          },
+          "candidates": [
+            "L835044"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "改退明细 L835051。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835051",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L835051"
+          },
+          "candidates": [
+            "L835051"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L835051",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835051"
+    ],
+    "receipts": [
+      "7fd7334fab9f4375b7a4db102d67396d"
+    ]
+  },
+  {
+    "pair": 3,
+    "arm": "unique",
+    "owner": "blind-v1-03-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "我打算把送到值班室的暖杯垫退了。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"暖杯垫\",\"颜色\":\"暖\",\"地址\":\"值班室\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835087",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "地址": "值班室",
+            "商品": "暖杯垫"
+          },
+          "candidates": [
+            "L835087"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L835087",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835087"
+    ],
+    "receipts": [
+      "a85a89484b264c3ab26e9ab339b1a267"
+    ]
+  },
+  {
+    "pair": 3,
+    "arm": "double",
+    "owner": "blind-v1-03-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "我打算把送到值班室的暖杯垫退了。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"暖杯垫\",\"颜色\":\"暖\",\"地址\":\"值班室\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对颜色，你指的是绿、棕中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "地址": "值班室",
+            "商品": "暖杯垫"
+          },
+          "candidates": [
+            "L835087",
+            "L835094"
+          ],
+          "ask_field": "颜色",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "就绿。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835087",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "地址": "值班室",
+            "商品": "暖杯垫",
+            "颜色": "绿"
+          },
+          "candidates": [
+            "L835087"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L835087",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835087"
+    ],
+    "receipts": [
+      "5cba9295ef444a1fbed586a5897d44f3"
+    ]
+  },
+  {
+    "pair": 4,
+    "arm": "unique",
+    "owner": "blind-v1-04-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "帮我办一下2029-04-13签收的护目镜退货。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"签收\":\"2029-04-13\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835130",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "护目镜",
+            "签收": "2029-04-13"
+          },
+          "candidates": [
+            "L835130"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "之前选错了，改退护目镜，明细号 L835137。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835137",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L835137",
+            "商品": "护目镜"
+          },
+          "candidates": [
+            "L835137"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L835137",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835137"
+    ],
+    "receipts": [
+      "16ed0f883b0749d3ae6a580b331e7704"
+    ]
+  },
+  {
+    "pair": 4,
+    "arm": "double",
+    "owner": "blind-v1-04-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "帮我办一下2029-04-13签收的护目镜退货。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"签收\":\"2029-04-13\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是图书室、快递柜中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "护目镜",
+            "签收": "2029-04-13"
+          },
+          "candidates": [
+            "L835130",
+            "L835137"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "图书室",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835130",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "护目镜",
+            "签收": "2029-04-13",
+            "地址": "图书室"
+          },
+          "candidates": [
+            "L835130"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "之前选错了，改退护目镜，明细号 L835137。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835137",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L835137",
+            "商品": "护目镜"
+          },
+          "candidates": [
+            "L835137"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L835137",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835137"
+    ],
+    "receipts": [
+      "60fcec1fbd424b8b8e7f5221697a5eb7"
+    ]
+  },
+  {
+    "pair": 5,
+    "arm": "unique",
+    "owner": "blind-v1-05-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "蓝色的桌边挂钩我用不上了，想退货。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查资格\":{\"商品\":\"桌边挂钩\",\"颜色\":\"蓝\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835173",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "蓝",
+            "商品": "桌边挂钩"
+          },
+          "candidates": [
+            "L835173"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L835173",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835173"
+    ],
+    "receipts": [
+      "32b7102f8e2947d2af7b5cf5bdd2f375"
+    ]
+  },
+  {
+    "pair": 5,
+    "arm": "double",
+    "owner": "blind-v1-05-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "蓝色的桌边挂钩我用不上了，想退货。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查资格\":{\"商品\":\"桌边挂钩\",\"颜色\":\"蓝\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是快递柜、厨房中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "蓝",
+            "商品": "桌边挂钩"
+          },
+          "candidates": [
+            "L835180",
+            "L835173"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "是厨房那一件。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835173",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "蓝",
+            "商品": "桌边挂钩",
+            "地址": "厨房"
+          },
+          "candidates": [
+            "L835173"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L835173",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835173"
+    ],
+    "receipts": [
+      "69b76553764a4847a3c34f1b273b85a5"
+    ]
+  },
+  {
+    "pair": 6,
+    "arm": "unique",
+    "owner": "blind-v1-06-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "给我办个退货，东西是理线架。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"理线架\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835216",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "理线架"
+          },
+          "candidates": [
+            "L835216"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "我改主意了，请帮我退明细L835223。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"明细\":\"L835223\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835223",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L835223"
+          },
+          "candidates": [
+            "L835223"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L835223",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835223"
+    ],
+    "receipts": [
+      "b05e05c34d11487da9b0c57775d04b0f"
+    ]
+  },
+  {
+    "pair": 6,
+    "arm": "double",
+    "owner": "blind-v1-06-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "给我办个退货，东西是理线架。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"理线架\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对颜色，你指的是绿、灰中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "理线架"
+          },
+          "candidates": [
+            "L835223",
+            "L835216"
+          ],
+          "ask_field": "颜色",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "对，灰。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835216",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "理线架",
+            "颜色": "灰"
+          },
+          "candidates": [
+            "L835216"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "我改主意了，请帮我退明细L835223。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"明细\":\"L835223\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835223",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L835223"
+          },
+          "candidates": [
+            "L835223"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L835223",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835223"
+    ],
+    "receipts": [
+      "82637288b78e403587a41c698af6fbda"
+    ]
+  },
+  {
+    "pair": 7,
+    "arm": "unique",
+    "owner": "blind-v1-07-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "收在南门的那台标签机，麻烦办退货。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"标签机\",\"颜色\":\"南门\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835259",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "地址": "南门",
+            "商品": "标签机"
+          },
+          "candidates": [
+            "L835259"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L835259",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835259"
+    ],
+    "receipts": [
+      "160defcf9d46409d987697bbe47223a3"
+    ]
+  },
+  {
+    "pair": 7,
+    "arm": "double",
+    "owner": "blind-v1-07-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "收在南门的那台标签机，麻烦办退货。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"标签机\",\"颜色\":\"南门\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对颜色，你指的是紫、白中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "地址": "南门",
+            "商品": "标签机"
+          },
+          "candidates": [
+            "L835259",
+            "L835266"
+          ],
+          "ask_field": "颜色",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "紫那件。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835259",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "地址": "南门",
+            "商品": "标签机",
+            "颜色": "紫"
+          },
+          "candidates": [
+            "L835259"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L835259",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835259"
+    ],
+    "receipts": [
+      "eb367880b7d54e19978328edec7ebc48"
+    ]
+  },
+  {
+    "pair": 8,
+    "arm": "unique",
+    "owner": "blind-v1-08-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "帮我找出周五收到的折叠灯，我要退那件。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"订单\":\"周五收到的折叠灯\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835302",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "折叠灯",
+            "签收星期": "周五"
+          },
+          "candidates": [
+            "L835302"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "改退明细 L835309。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835309",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L835309"
+          },
+          "candidates": [
+            "L835309"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L835309",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835309"
+    ],
+    "receipts": [
+      "5a4ebd2803ad48e8a7081d366ccad8e3"
+    ]
+  },
+  {
+    "pair": 8,
+    "arm": "double",
+    "owner": "blind-v1-08-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "帮我找出周五收到的折叠灯，我要退那件。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"订单\":\"周五收到的折叠灯\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是木工房、快递柜中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "折叠灯",
+            "签收星期": "周五"
+          },
+          "candidates": [
+            "L835302",
+            "L835309"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "我说的是木工房。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835302",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "折叠灯",
+            "签收星期": "周五",
+            "地址": "木工房"
+          },
+          "candidates": [
+            "L835302"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "改退明细 L835309。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835309",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L835309"
+          },
+          "candidates": [
+            "L835309"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L835309",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835309"
+    ],
+    "receipts": [
+      "6c181c8d5b734e35a07072d4d4b65eaa"
+    ]
+  },
+  {
+    "pair": 9,
+    "arm": "unique",
+    "owner": "blind-v1-09-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "我要把白色的桌布寄回去。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"桌布\",\"颜色\":\"白\",\"地址\":\"寄回\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835345",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "白",
+            "商品": "桌布"
+          },
+          "candidates": [
+            "L835345"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L835345",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835345"
+    ],
+    "receipts": [
+      "f99f6924d23b4d3581a8d5be9d981b35"
+    ]
+  },
+  {
+    "pair": 9,
+    "arm": "double",
+    "owner": "blind-v1-09-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "我要把白色的桌布寄回去。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"桌布\",\"颜色\":\"白\",\"地址\":\"寄回\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对签收，你指的是2029-04-11、2029-04-13中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "白",
+            "商品": "桌布"
+          },
+          "candidates": [
+            "L835352",
+            "L835345"
+          ],
+          "ask_field": "签收",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "就2029-04-13。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835345",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "白",
+            "商品": "桌布",
+            "签收": "2029-04-13"
+          },
+          "candidates": [
+            "L835345"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L835345",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835345"
+    ],
+    "receipts": [
+      "eab25435ffff4eed9503ce29c7adc1a1"
+    ]
+  },
+  {
+    "pair": 10,
+    "arm": "unique",
+    "owner": "blind-v1-10-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "退货选2029-04-13送达的压线钳。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"压线钳\",\"地址\":\"送达\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835388",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "压线钳",
+            "签收": "2029-04-13"
+          },
+          "candidates": [
+            "L835388"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "之前选错了，改退压线钳，明细号 L835395。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835395",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L835395",
+            "商品": "压线钳"
+          },
+          "candidates": [
+            "L835395"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L835395",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835395"
+    ],
+    "receipts": [
+      "049a44cf99214f2db6aab00c3533d2d8"
+    ]
+  },
+  {
+    "pair": 10,
+    "arm": "double",
+    "owner": "blind-v1-10-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "退货选2029-04-13送达的压线钳。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"压线钳\",\"地址\":\"送达\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是快递柜、新校区中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "压线钳",
+            "签收": "2029-04-13"
+          },
+          "candidates": [
+            "L835395",
+            "L835388"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "新校区",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835388",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "压线钳",
+            "签收": "2029-04-13",
+            "地址": "新校区"
+          },
+          "candidates": [
+            "L835388"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "之前选错了，改退压线钳，明细号 L835395。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835395",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L835395",
+            "商品": "压线钳"
+          },
+          "candidates": [
+            "L835395"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L835395",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835395"
+    ],
+    "receipts": [
+      "d0697008bf6d45ffa8daa33f1aa3f4ed"
+    ]
+  },
+  {
+    "pair": 11,
+    "arm": "unique",
+    "owner": "blind-v1-11-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "送到活动室的放大镜我想退掉。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"放大镜\",\"颜色\":\"送\",\"地址\":\"活动室\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835431",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "地址": "活动室",
+            "商品": "放大镜"
+          },
+          "candidates": [
+            "L835431"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L835431",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835431"
+    ],
+    "receipts": [
+      "fcdfe0cbe92a4e1c803cfbe38525447a"
+    ]
+  },
+  {
+    "pair": 11,
+    "arm": "double",
+    "owner": "blind-v1-11-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "送到活动室的放大镜我想退掉。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"放大镜\",\"颜色\":\"送\",\"地址\":\"活动室\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对颜色，你指的是蓝、绿中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "地址": "活动室",
+            "商品": "放大镜"
+          },
+          "candidates": [
+            "L835431",
+            "L835438"
+          ],
+          "ask_field": "颜色",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "是蓝那一件。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835431",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "地址": "活动室",
+            "商品": "放大镜",
+            "颜色": "蓝"
+          },
+          "candidates": [
+            "L835431"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L835431",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835431"
+    ],
+    "receipts": [
+      "99e68c6284de4d1497802c978110615b"
+    ]
+  },
+  {
+    "pair": 12,
+    "arm": "unique",
+    "owner": "blind-v1-12-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "我想退橙色的计时器，帮我找一下。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"计时器\",\"颜色\":\"橙\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835474",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "橙",
+            "商品": "计时器"
+          },
+          "candidates": [
+            "L835474"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "我改主意了，请帮我退明细L835481。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"明细\":\"L835481\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835481",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L835481"
+          },
+          "candidates": [
+            "L835481"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L835481",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835481"
+    ],
+    "receipts": [
+      "c31d2bdb33a1412f8ac73d82257b012e"
+    ]
+  },
+  {
+    "pair": 12,
+    "arm": "double",
+    "owner": "blind-v1-12-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "我想退橙色的计时器，帮我找一下。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"计时器\",\"颜色\":\"橙\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对签收，你指的是2029-04-13、2029-04-11中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "橙",
+            "商品": "计时器"
+          },
+          "candidates": [
+            "L835474",
+            "L835481"
+          ],
+          "ask_field": "签收",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "对，2029-04-13。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L835474",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "橙",
+            "商品": "计时器",
+            "签收": "2029-04-13"
+          },
+          "candidates": [
+            "L835474"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "我改主意了，请帮我退明细L835481。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"明细\":\"L835481\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L835481",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L835481"
+          },
+          "candidates": [
+            "L835481"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L835481",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L835481"
+    ],
+    "receipts": [
+      "0e889f03e5cf4db0b38c4ea00c455e7c"
+    ]
+  }
+]

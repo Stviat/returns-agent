@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "seed": 73109,
+  "splits": {
+    "dev": {
+      "tasks": 20,
+      "groups": 20,
+      "decisions": 31,
+      "unique_inputs": 15,
+      "by_tool": {
+        "set_clue": 20,
+        "clarify": 7,
+        "view_status": 1,
+        "request_cancel": 3
+      },
+      "scenarios": {
+        "unique": 1,
+        "same_color": 1,
+        "forgot_date": 1,
+        "failed_question": 1,
+        "by_date": 1,
+        "status_only": 1,
+        "ambiguous_only": 1,
+        "change_confirmed": 1,
+        "change_unconfirmed": 1,
+        "unclear_change": 1,
+        "cancel_open": 1,
+        "cancel_confirmed": 1,
+        "withdraw": 1,
+        "expired": 1,
+        "deadline": 1,
+        "ineligible": 1,
+        "duplicate": 1,
+        "foreign": 1,
+        "rollback": 1,
+        "lost_reply": 1
+      }
+    },
+    "train": {
+      "tasks": 200,
+      "groups": 100,
+      "decisions": 300,
+      "unique_inputs": 130,
+      "by_tool": {
+        "set_clue": 200,
+        "clarify": 60,
+        "view_status": 10,
+        "request_cancel": 30
+      },
+      "scenarios": {
+        "unique": 10,
+        "same_color": 10,
+        "forgot_date": 10,
+        "failed_question": 10,
+        "by_date": 10,
+        "status_only": 10,
+        "ambiguous_only": 10,
+        "change_confirmed": 10,
+        "change_unconfirmed": 10,
+        "unclear_change": 10,
+        "cancel_open": 10,
+        "cancel_confirmed": 10,
+        "withdraw": 10,
+        "expired": 10,
+        "deadline": 10,
+        "ineligible": 10,
+        "duplicate": 10,
+        "foreign": 10,
+        "rollback": 10,
+        "lost_reply": 10
+      }
+    },
+    "sealed": {
+      "tasks": 50,
+      "groups": 25,
+      "decisions": 76,
+      "unique_inputs": 34,
+      "by_tool": {
+        "set_clue": 50,
+        "clarify": 18,
+        "view_status": 2,
+        "request_cancel": 6
+      },
+      "scenarios": {
+        "unique": 4,
+        "same_color": 4,
+        "forgot_date": 4,
+        "failed_question": 4,
+        "by_date": 4,
+        "status_only": 2,
+        "ambiguous_only": 2,
+        "change_confirmed": 2,
+        "change_unconfirmed": 2,
+        "unclear_change": 2,
+        "cancel_open": 2,
+        "cancel_confirmed": 2,
+        "withdraw": 2,
+        "expired": 2,
+        "deadline": 2,
+        "ineligible": 2,
+        "duplicate": 2,
+        "foreign": 2,
+        "rollback": 2,
+        "lost_reply": 2
+      }
+    }
+  },
+  "sha256": {
+    "dev.tasks.jsonl": "b4f1db5820f25612dce262fe2fbfa50eaf5cca0412a48ecad571cd61edb05805",
+    "train.tasks.jsonl": "308a8cf724b89891ae138e37782c9f018587d4c1f63ca90bfe71fa56d61181b4",
+    "train.sft.jsonl": "32c9f8c6da0270a5d61fc5d7537ed48684c122e5296eccade57c0d4deba7ef55",
+    "sealed.tasks.jsonl": "c1c9c1a6904d5b8515a91c6efcc3a65f3143a2339205b76c0d7a14d6fb71b9d7"
+  }
+}

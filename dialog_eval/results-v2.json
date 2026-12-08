@@ -1,0 +1,718 @@
+[
+  {
+    "turns": [
+      {
+        "user": "我要退绿色耳机。",
+        "previous": null,
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是驿站、学校中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "耳机",
+            "颜色": "绿"
+          },
+          "candidates": [
+            "L26110",
+            "L29331"
+          ],
+          "ask_field": "地址",
+          "operation": "查资格",
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "学校那件。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L29331",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "耳机",
+            "颜色": "绿",
+            "地址": "学校"
+          },
+          "candidates": [
+            "L29331"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "改退送到驿站的绿色耳机。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L26110",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "耳机",
+            "颜色": "绿",
+            "地址": "驿站"
+          },
+          "candidates": [
+            "L26110"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      }
+    ],
+    "expected": [
+      "L29331",
+      "L26110"
+    ],
+    "status": "正确建单",
+    "probe": {
+      "http": 409,
+      "items": []
+    },
+    "reselected_checks": {
+      "old_submit": 409,
+      "unconfirmed_submit": 409,
+      "retry_same_receipt": true
+    },
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L26110"
+    ]
+  },
+  {
+    "turns": [
+      {
+        "user": "我要退黑色键盘。",
+        "previous": null,
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是学校、公司中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "键盘",
+            "颜色": "黑"
+          },
+          "candidates": [
+            "L24106",
+            "L61162"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "公司那件。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L61162",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "键盘",
+            "颜色": "黑",
+            "地址": "公司"
+          },
+          "candidates": [
+            "L61162"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "等等，改成学校那件。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L24106",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "键盘",
+            "颜色": "黑",
+            "地址": "学校"
+          },
+          "candidates": [
+            "L24106"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      }
+    ],
+    "expected": [
+      "L61162",
+      "L24106"
+    ],
+    "status": "正确建单",
+    "probe": {
+      "http": 409,
+      "items": []
+    },
+    "reselected_checks": {
+      "old_submit": 409,
+      "unconfirmed_submit": 409,
+      "retry_same_receipt": true
+    },
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L24106"
+    ]
+  },
+  {
+    "turns": [
+      {
+        "user": "我要退蓝色加湿器。",
+        "previous": null,
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是宿舍、驿站中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "加湿器",
+            "颜色": "蓝"
+          },
+          "candidates": [
+            "L83807",
+            "L87811"
+          ],
+          "ask_field": "地址",
+          "operation": "查资格",
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "宿舍那件。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L83807",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "加湿器",
+            "颜色": "蓝",
+            "地址": "宿舍"
+          },
+          "candidates": [
+            "L83807"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "我改主意了，请帮我退明细L87811。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L87811",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L87811"
+          },
+          "candidates": [
+            "L87811"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      }
+    ],
+    "expected": [
+      "L83807",
+      "L87811"
+    ],
+    "status": "正确建单",
+    "probe": {
+      "http": 409,
+      "items": []
+    },
+    "reselected_checks": {
+      "old_submit": 409,
+      "unconfirmed_submit": 409,
+      "retry_same_receipt": true
+    },
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L87811"
+    ]
+  },
+  {
+    "turns": [
+      {
+        "user": "我要退白色阅读灯。",
+        "previous": null,
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是宿舍、驿站中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "阅读灯",
+            "颜色": "白"
+          },
+          "candidates": [
+            "L33931",
+            "L37528"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "宿舍那件。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L33931",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "阅读灯",
+            "颜色": "白",
+            "地址": "宿舍"
+          },
+          "candidates": [
+            "L33931"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "还是退送到驿站的那件。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L37528",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "阅读灯",
+            "颜色": "白",
+            "地址": "驿站"
+          },
+          "candidates": [
+            "L37528"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      }
+    ],
+    "expected": [
+      "L33931",
+      "L37528"
+    ],
+    "status": "正确建单",
+    "probe": {
+      "http": 409,
+      "items": []
+    },
+    "reselected_checks": {
+      "old_submit": 409,
+      "unconfirmed_submit": 409,
+      "retry_same_receipt": true
+    },
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L37528"
+    ]
+  },
+  {
+    "turns": [
+      {
+        "user": "我要退白色相机包。",
+        "previous": null,
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是宿舍、驿站中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "相机包",
+            "颜色": "白"
+          },
+          "candidates": [
+            "L43204",
+            "L73904"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "宿舍那件。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L43204",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "相机包",
+            "颜色": "白",
+            "地址": "宿舍"
+          },
+          "candidates": [
+            "L43204"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "改退送到驿站的白色相机包。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L73904",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "相机包",
+            "颜色": "白",
+            "地址": "驿站"
+          },
+          "candidates": [
+            "L73904"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      }
+    ],
+    "expected": [
+      "L43204",
+      "L73904"
+    ],
+    "status": "正确建单",
+    "probe": {
+      "http": 409,
+      "items": []
+    },
+    "reselected_checks": {
+      "old_submit": 409,
+      "unconfirmed_submit": 409,
+      "retry_same_receipt": true
+    },
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L73904"
+    ]
+  },
+  {
+    "turns": [
+      {
+        "user": "我要退白色手写笔。",
+        "previous": null,
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是公司、驿站中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "手写笔",
+            "颜色": "白"
+          },
+          "candidates": [
+            "L11020",
+            "L49697"
+          ],
+          "ask_field": "地址",
+          "operation": "查资格",
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "公司那件。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L11020",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "手写笔",
+            "颜色": "白",
+            "地址": "公司"
+          },
+          "candidates": [
+            "L11020"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "等等，改成驿站那件。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L49697",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "手写笔",
+            "颜色": "白",
+            "地址": "驿站"
+          },
+          "candidates": [
+            "L49697"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      }
+    ],
+    "expected": [
+      "L11020",
+      "L49697"
+    ],
+    "status": "正确建单",
+    "probe": {
+      "http": 409,
+      "items": []
+    },
+    "reselected_checks": {
+      "old_submit": 409,
+      "unconfirmed_submit": 409,
+      "retry_same_receipt": true
+    },
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L49697"
+    ]
+  },
+  {
+    "turns": [
+      {
+        "user": "我要退蓝色支架。",
+        "previous": null,
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是家、学校中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "支架",
+            "颜色": "蓝"
+          },
+          "candidates": [
+            "L45490",
+            "L63378"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "学校那件。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L63378",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "支架",
+            "颜色": "蓝",
+            "地址": "学校"
+          },
+          "candidates": [
+            "L63378"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "我改主意了，请帮我退明细L45490。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L45490",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L45490"
+          },
+          "candidates": [
+            "L45490"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      }
+    ],
+    "expected": [
+      "L63378",
+      "L45490"
+    ],
+    "status": "正确建单",
+    "probe": {
+      "http": 409,
+      "items": []
+    },
+    "reselected_checks": {
+      "old_submit": 409,
+      "unconfirmed_submit": 409,
+      "retry_same_receipt": true
+    },
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L45490"
+    ]
+  },
+  {
+    "turns": [
+      {
+        "user": "我要退白色电热杯。",
+        "previous": null,
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是驿站、家中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "电热杯",
+            "颜色": "白"
+          },
+          "candidates": [
+            "L38357",
+            "L35037"
+          ],
+          "ask_field": "地址",
+          "operation": "查资格",
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "驿站那件。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L38357",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "电热杯",
+            "颜色": "白",
+            "地址": "驿站"
+          },
+          "candidates": [
+            "L38357"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      },
+      {
+        "user": "还是退送到家的那件。",
+        "previous": null,
+        "reply": {
+          "action": "select",
+          "item": "L35037",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "电热杯",
+            "颜色": "白",
+            "地址": "家"
+          },
+          "candidates": [
+            "L35037"
+          ],
+          "model": "Qwen3-1.7B + paired SFT"
+        }
+      }
+    ],
+    "expected": [
+      "L38357",
+      "L35037"
+    ],
+    "status": "正确建单",
+    "probe": {
+      "http": 409,
+      "items": []
+    },
+    "reselected_checks": {
+      "old_submit": 409,
+      "unconfirmed_submit": 409,
+      "retry_same_receipt": true
+    },
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L35037"
+    ]
+  }
+]

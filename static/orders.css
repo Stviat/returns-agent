@@ -1,0 +1,12 @@
+#order-list .scrollable { max-height: 29rem; }
+#chat-scroll { min-height: 16rem; height: 24rem; flex: 1 1 0; overflow-y: auto; }
+#rows .nav-link { border: 0; border-radius: 0; width: 100%; }
+#rows .active .item-meta, #rows .active .product-name { color: var(--tblr-nav-pills-link-active-color, white) !important; }
+#rows .item-meta, .chat-bubble-body p { white-space: pre-line; overflow-wrap: anywhere; }
+#notice:empty { display: none; }
+@media (max-width: 991.98px) {
+  #order-list:not(.expanded) { display: none; }
+  #order-list .scrollable { max-height: 18rem; }
+  #chat-scroll { height: 19rem; flex: none; }
+}
+

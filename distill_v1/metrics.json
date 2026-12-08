@@ -1,0 +1,86 @@
+{
+  "hard100": {
+    "raw": {
+      "correct": 26,
+      "total": 100,
+      "asks": 29,
+      "asked": 5,
+      "guessed": 14,
+      "picks": 37,
+      "overasked": 1,
+      "exact_select": 9
+    },
+    "sft": {
+      "correct": 45,
+      "total": 100,
+      "asks": 29,
+      "asked": 24,
+      "guessed": 3,
+      "picks": 37,
+      "overasked": 29,
+      "exact_select": 3
+    },
+    "control": {
+      "correct": 42,
+      "total": 100,
+      "asks": 29,
+      "asked": 18,
+      "guessed": 10,
+      "picks": 37,
+      "overasked": 18,
+      "exact_select": 7
+    },
+    "opd": {
+      "correct": 43,
+      "total": 100,
+      "asks": 29,
+      "asked": 20,
+      "guessed": 8,
+      "picks": 37,
+      "overasked": 23,
+      "exact_select": 6
+    }
+  },
+  "held": {
+    "raw": {
+      "correct": 49,
+      "total": 136,
+      "asks": 24,
+      "asked": 8,
+      "guessed": 12,
+      "picks": 24,
+      "overasked": 8,
+      "exact_select": 12
+    },
+    "sft": {
+      "correct": 69,
+      "total": 136,
+      "asks": 24,
+      "asked": 24,
+      "guessed": 0,
+      "picks": 24,
+      "overasked": 16,
+      "exact_select": 0
+    },
+    "control": {
+      "correct": 63,
+      "total": 136,
+      "asks": 24,
+      "asked": 12,
+      "guessed": 12,
+      "picks": 24,
+      "overasked": 8,
+      "exact_select": 9
+    },
+    "opd": {
+      "correct": 68,
+      "total": 136,
+      "asks": 24,
+      "asked": 24,
+      "guessed": 0,
+      "picks": 24,
+      "overasked": 16,
+      "exact_select": 1
+    }
+  }
+}

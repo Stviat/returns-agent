@@ -1,0 +1,6 @@
+{
+  "base": "Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "dtype": "bf16",
+  "gpu": "NVIDIA L40"
+}

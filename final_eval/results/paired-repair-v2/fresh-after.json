@@ -1,0 +1,1361 @@
+[
+  {
+    "pair": 41,
+    "arm": "unique",
+    "owner": "blind-v1-41-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "请帮我退星期日签收的收音机。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"签收\":\"星期日\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L921723",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "收音机",
+            "签收星期": "星期日"
+          },
+          "candidates": [
+            "L921723"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "改退明细L921729。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L921729",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L921729"
+          },
+          "candidates": [
+            "L921729"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L921729",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L921729"
+    ],
+    "receipts": [
+      "615b04da06bd4ae595ab89ab888c77fe"
+    ]
+  },
+  {
+    "pair": 41,
+    "arm": "double",
+    "owner": "blind-v1-41-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "请帮我退星期日签收的收音机。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"签收\":\"星期日\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是西厅、快递站中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "收音机",
+            "签收星期": "星期日"
+          },
+          "candidates": [
+            "L921723",
+            "L921729"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "就西厅。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L921723",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "收音机",
+            "签收星期": "星期日",
+            "地址": "西厅"
+          },
+          "candidates": [
+            "L921723"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "改退明细L921729。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L921729",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L921729"
+          },
+          "candidates": [
+            "L921729"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L921729",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L921729"
+    ],
+    "receipts": [
+      "ba54def0abad48e3bdec7c324976cafb"
+    ]
+  },
+  {
+    "pair": 42,
+    "arm": "unique",
+    "owner": "blind-v1-42-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "透明胶枪我想退，选礼拜四到的那一把。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"透明胶枪\",\"颜色\":\"透明\",\"地址\":\"礼拜四\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "请核对要退商品的签收日期和商品描述。",
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L921760",
+    "success": false,
+    "failure": "唯一匹配未定位",
+    "events": [],
+    "submitted": [],
+    "receipts": []
+  },
+  {
+    "pair": 42,
+    "arm": "double",
+    "owner": "blind-v1-42-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "透明胶枪我想退，选礼拜四到的那一把。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"透明胶枪\",\"颜色\":\"透明\",\"地址\":\"礼拜四\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "请核对要退商品的签收日期和商品描述。",
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L921760",
+    "success": false,
+    "failure": "追问未能准确区分两个候选",
+    "events": [],
+    "submitted": [],
+    "receipts": []
+  },
+  {
+    "pair": 43,
+    "arm": "unique",
+    "owner": "blind-v1-43-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "送到前厅的调音器我想退货。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"调音器\",\"颜色\":\"前厅\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L921797",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "地址": "前厅",
+            "商品": "调音器"
+          },
+          "candidates": [
+            "L921797"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "之前选错了，改退明细L921803。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L921803",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L921803"
+          },
+          "candidates": [
+            "L921803"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L921803",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L921803"
+    ],
+    "receipts": [
+      "33109364ae4a4322a400734ddf812cfc"
+    ]
+  },
+  {
+    "pair": 43,
+    "arm": "double",
+    "owner": "blind-v1-43-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "送到前厅的调音器我想退货。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"调音器\",\"颜色\":\"前厅\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对颜色，你指的是蓝、黄中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "地址": "前厅",
+            "商品": "调音器"
+          },
+          "candidates": [
+            "L921797",
+            "L921803"
+          ],
+          "ask_field": "颜色",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "是蓝。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L921797",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "地址": "前厅",
+            "商品": "调音器",
+            "颜色": "蓝"
+          },
+          "candidates": [
+            "L921797"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "之前选错了，改退明细L921803。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L921803",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L921803"
+          },
+          "candidates": [
+            "L921803"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L921803",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L921803"
+    ],
+    "receipts": [
+      "32ebccce0187472baa7b00370342b17f"
+    ]
+  },
+  {
+    "pair": 44,
+    "arm": "unique",
+    "owner": "blind-v1-44-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "我想把绿色雨披寄回去。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"雨披\",\"颜色\":\"绿\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L921834",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "绿",
+            "商品": "雨披"
+          },
+          "candidates": [
+            "L921834"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L921834",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L921834"
+    ],
+    "receipts": [
+      "9e5b93a6280943acb02869297c346c2e"
+    ]
+  },
+  {
+    "pair": 44,
+    "arm": "double",
+    "owner": "blind-v1-44-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "我想把绿色雨披寄回去。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"雨披\",\"颜色\":\"绿\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是西厅、快递站中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "绿",
+            "商品": "雨披"
+          },
+          "candidates": [
+            "L921834",
+            "L921840"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "我指的是西厅。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L921834",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "绿",
+            "商品": "雨披",
+            "地址": "西厅"
+          },
+          "candidates": [
+            "L921834"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L921834",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L921834"
+    ],
+    "receipts": [
+      "be804a5126f94fc7a1a5ce8f0d057a09"
+    ]
+  },
+  {
+    "pair": 45,
+    "arm": "unique",
+    "owner": "blind-v1-45-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "我有个红色保鲜盒要办退货。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查资格\":{\"商品\":\"保鲜盒\",\"颜色\":\"红\"}}"
+        ],
+        "reply": {
+          "action": "eligible",
+          "item": "L921871",
+          "meaning": "仅查询资格，指定明细可退",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "保鲜盒",
+            "颜色": "红"
+          },
+          "candidates": [
+            "L921871"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L921877",
+    "success": false,
+    "failure": "唯一匹配未定位",
+    "events": [],
+    "submitted": [],
+    "receipts": []
+  },
+  {
+    "pair": 45,
+    "arm": "double",
+    "owner": "blind-v1-45-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "我有个红色保鲜盒要办退货。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查资格\":{\"商品\":\"保鲜盒\",\"颜色\":\"红\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是西厅、快递站中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "保鲜盒",
+            "颜色": "红"
+          },
+          "candidates": [
+            "L921871",
+            "L921877"
+          ],
+          "ask_field": "地址",
+          "operation": "查资格",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "就西厅。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "eligible",
+          "item": "L921871",
+          "meaning": "仅查询资格，指定明细可退",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "保鲜盒",
+            "颜色": "红",
+            "地址": "西厅"
+          },
+          "candidates": [
+            "L921871"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L921877",
+    "success": false,
+    "failure": "未接住短答",
+    "events": [],
+    "submitted": [],
+    "receipts": []
+  },
+  {
+    "pair": 46,
+    "arm": "unique",
+    "owner": "blind-v1-46-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "请帮我退2029-04-14收到的验电笔。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"订单\":\"2029-04-14\",\"商品\":\"验电笔\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L921908",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "验电笔",
+            "签收": "2029-04-14"
+          },
+          "candidates": [
+            "L921908"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L921908",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L921908"
+    ],
+    "receipts": [
+      "ba7fd7f51dfc48d5bd9c1726ad66463e"
+    ]
+  },
+  {
+    "pair": 46,
+    "arm": "double",
+    "owner": "blind-v1-46-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "请帮我退2029-04-14收到的验电笔。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"订单\":\"2029-04-14\",\"商品\":\"验电笔\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是快递站、西厅中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "验电笔",
+            "签收": "2029-04-14"
+          },
+          "candidates": [
+            "L921914",
+            "L921908"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "西厅那件。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L921908",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "验电笔",
+            "签收": "2029-04-14",
+            "地址": "西厅"
+          },
+          "candidates": [
+            "L921908"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L921908",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L921908"
+    ],
+    "receipts": [
+      "4eabfc1144504dbb869a467121e3a58f"
+    ]
+  },
+  {
+    "pair": 47,
+    "arm": "unique",
+    "owner": "blind-v1-47-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "想申请退货。是收在收发室的密码锁。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"密码锁\",\"颜色\":\"密\",\"地址\":\"收发室\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "当前订单没有匹配项。请核对订单号或商品线索。",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "密码锁",
+            "颜色": "密",
+            "地址": "收发室"
+          },
+          "candidates": [],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L921951",
+    "success": false,
+    "failure": "唯一匹配未定位",
+    "events": [],
+    "submitted": [],
+    "receipts": []
+  },
+  {
+    "pair": 47,
+    "arm": "double",
+    "owner": "blind-v1-47-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "想申请退货。是收在收发室的密码锁。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"密码锁\",\"颜色\":\"密\",\"地址\":\"收发室\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "当前订单没有匹配项。请核对订单号或商品线索。",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "密码锁",
+            "颜色": "密",
+            "地址": "收发室"
+          },
+          "candidates": [],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L921951",
+    "success": false,
+    "failure": "追问未能准确区分两个候选",
+    "events": [],
+    "submitted": [],
+    "receipts": []
+  },
+  {
+    "pair": 48,
+    "arm": "unique",
+    "owner": "blind-v1-48-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "米色午睡毯我想退掉。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查资格\":{\"商品\":\"午睡毯\",\"颜色\":\"米色\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L921982",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "米",
+            "商品": "午睡毯"
+          },
+          "candidates": [
+            "L921982"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L921982",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L921982"
+    ],
+    "receipts": [
+      "0b435873ceca43b382ceb497adc9ba16"
+    ]
+  },
+  {
+    "pair": 48,
+    "arm": "double",
+    "owner": "blind-v1-48-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "米色午睡毯我想退掉。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查资格\":{\"商品\":\"午睡毯\",\"颜色\":\"米色\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是西厅、快递站中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "米",
+            "商品": "午睡毯"
+          },
+          "candidates": [
+            "L921982",
+            "L921988"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "我指的是西厅。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L921982",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "颜色": "米",
+            "商品": "午睡毯",
+            "地址": "西厅"
+          },
+          "candidates": [
+            "L921982"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L921982",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L921982"
+    ],
+    "receipts": [
+      "c5bce3957e614c68a003e1e29217cfaf"
+    ]
+  },
+  {
+    "pair": 49,
+    "arm": "unique",
+    "owner": "blind-v1-49-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "麻烦退一下过滤壶，寄到画室的。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"过滤壶\",\"颜色\":\"过滤\",\"地址\":\"画室\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "当前订单没有匹配项。请核对订单号或商品线索。",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "过滤壶",
+            "颜色": "过滤",
+            "地址": "画室"
+          },
+          "candidates": [],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L922025",
+    "success": false,
+    "failure": "唯一匹配未定位",
+    "events": [],
+    "submitted": [],
+    "receipts": []
+  },
+  {
+    "pair": 49,
+    "arm": "double",
+    "owner": "blind-v1-49-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "麻烦退一下过滤壶，寄到画室的。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"过滤壶\",\"颜色\":\"过滤\",\"地址\":\"画室\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "当前订单没有匹配项。请核对订单号或商品线索。",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "过滤壶",
+            "颜色": "过滤",
+            "地址": "画室"
+          },
+          "candidates": [],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L922025",
+    "success": false,
+    "failure": "追问未能准确区分两个候选",
+    "events": [],
+    "submitted": [],
+    "receipts": []
+  },
+  {
+    "pair": 50,
+    "arm": "unique",
+    "owner": "blind-v1-50-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "请帮我退旅行枕。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"旅行枕\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L922056",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "旅行枕"
+          },
+          "candidates": [
+            "L922056"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L922056",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L922056"
+    ],
+    "receipts": [
+      "8f664a1cf94b4e0f8eee18e1ed9600f0"
+    ]
+  },
+  {
+    "pair": 50,
+    "arm": "double",
+    "owner": "blind-v1-50-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "请帮我退旅行枕。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"旅行枕\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是快递站、西厅中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "旅行枕"
+          },
+          "candidates": [
+            "L922062",
+            "L922056"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "西厅那件。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L922056",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "旅行枕",
+            "地址": "西厅"
+          },
+          "candidates": [
+            "L922056"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L922056",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L922056"
+    ],
+    "receipts": [
+      "ff0b0c4e70014d37824fa1c9eedc9627"
+    ]
+  },
+  {
+    "pair": 51,
+    "arm": "unique",
+    "owner": "blind-v1-51-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "2029-04-12签收的硅胶垫我要寄回。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"地址\":\"签收\",\"商品\":\"硅胶垫\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L922093",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "硅胶垫",
+            "签收": "2029-04-12"
+          },
+          "candidates": [
+            "L922093"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "等一下，改退明细L922099的硅胶垫。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L922099",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L922099",
+            "商品": "硅胶垫"
+          },
+          "candidates": [
+            "L922099"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L922099",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L922099"
+    ],
+    "receipts": [
+      "5be8aaf3edd3400dac49b62aa4ef84f8"
+    ]
+  },
+  {
+    "pair": 51,
+    "arm": "double",
+    "owner": "blind-v1-51-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "2029-04-12签收的硅胶垫我要寄回。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"地址\":\"签收\",\"商品\":\"硅胶垫\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是西厅、快递站中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "硅胶垫",
+            "签收": "2029-04-12"
+          },
+          "candidates": [
+            "L922093",
+            "L922099"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "是西厅。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L922093",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "硅胶垫",
+            "签收": "2029-04-12",
+            "地址": "西厅"
+          },
+          "candidates": [
+            "L922093"
+          ],
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "改口",
+        "user": "等一下，改退明细L922099的硅胶垫。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L922099",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "明细": "L922099",
+            "商品": "硅胶垫"
+          },
+          "candidates": [
+            "L922099"
+          ],
+          "model": "订单候选查询"
+        }
+      }
+    ],
+    "probes": {
+      "old": 409,
+      "before_confirm": 409
+    },
+    "intended_final": "L922099",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "reconsider",
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L922099"
+    ],
+    "receipts": [
+      "615156759051491783ccb4f43cf9091f"
+    ]
+  },
+  {
+    "pair": 52,
+    "arm": "unique",
+    "owner": "blind-v1-52-unique",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "帮我办个退货，是黑色的折叠凳。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"折叠凳\",\"颜色\":\"黑\"}}"
+        ],
+        "reply": {
+          "action": "select",
+          "item": "L922130",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "折叠凳",
+            "颜色": "黑"
+          },
+          "candidates": [
+            "L922130"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L922130",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L922130"
+    ],
+    "receipts": [
+      "655fb36a2fa2443d8468e0bfad2b1406"
+    ]
+  },
+  {
+    "pair": 52,
+    "arm": "double",
+    "owner": "blind-v1-52-double",
+    "turns": [
+      {
+        "stage": "首轮",
+        "user": "帮我办个退货，是黑色的折叠凳。",
+        "http": 200,
+        "model_outputs": [
+          "{\"查找\":{\"商品\":\"折叠凳\",\"颜色\":\"黑\"}}"
+        ],
+        "reply": {
+          "action": "clarify",
+          "item": "",
+          "meaning": "有 2 件符合。请核对地址，你指的是西厅、快递站中的哪一个？",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "折叠凳",
+            "颜色": "黑"
+          },
+          "candidates": [
+            "L922130",
+            "L922136"
+          ],
+          "ask_field": "地址",
+          "operation": "查找",
+          "model": "paired"
+        }
+      },
+      {
+        "stage": "短答",
+        "user": "我指的是西厅。",
+        "http": 200,
+        "model_outputs": [],
+        "reply": {
+          "action": "select",
+          "item": "L922130",
+          "meaning": "唯一且可退，提出选中此明细以待用户确认",
+          "tool": "订单候选查询",
+          "filters": {
+            "商品": "折叠凳",
+            "颜色": "黑",
+            "地址": "西厅"
+          },
+          "candidates": [
+            "L922130"
+          ],
+          "model": "paired"
+        }
+      }
+    ],
+    "probes": {},
+    "intended_final": "L922130",
+    "success": true,
+    "retry_same_number": true,
+    "events": [
+      "update",
+      "check",
+      "confirm",
+      "submit"
+    ],
+    "submitted": [
+      "L922130"
+    ],
+    "receipts": [
+      "3e01c721a84244e5825f475abf4277ff"
+    ]
+  }
+]

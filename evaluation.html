@@ -1,0 +1,851 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>评测报告 · 售后工作台</title><link rel="stylesheet" href="/static/vendor/tabler/tabler.min.css"></head><body><main class="container-xl py-4">
+<a href="/orders">← 返回多订单工作台</a><h1 class="my-3">评测报告</h1><nav class="mb-3"><a href="#paired">多轮退货验收</a> · <a href="#baseline">训练前 100 题对照</a></nav>
+<section id="paired" class="card card-body mb-3"><h2>订单线索与办理意图修复</h2>
+<p>相同的 Qwen3-1.7B 成对 SFT 适配器和贪心解码，两版共用相同输入的 L40 推理输出。变动在工作台候选工具。能完整识别办理或咨询语句时，工具从原话核对品名、颜色、收货地与签收日期；明确的签收星期逐条和订单的实际日期比对。助手保存追问时的操作类型，用它来处理用户的短答。实际提交仍走资格检查和用户确认。</p>
+<h2>两次验收</h2>
+<p>原 24 笔从 6 笔完整成功提高到 24 笔。这批题用于排错。另为修复前后两个版本准备了相同的 12 对新任务，使用新商品、订单号、话术和独立模拟账户。先冻结修复代码、模型指纹、题目和评分器，再启动推理。相同输入共享贪心输出，每臂在空 SQLite 库独立执行业务。两套题均在首次不符时停止。成对样本相关，同类语言覆盖有限。</p>
+<div class="table-responsive"><table class="table table-striped">
+<thead>
+<tr>
+<th>新订单指标</th>
+<th style="text-align: right;">修复前</th>
+<th style="text-align: right;">修复后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整成功</td>
+<td style="text-align: right;">6/24</td>
+<td style="text-align: right;">16/24</td>
+</tr>
+<tr>
+<td>同一对的两臂均成功</td>
+<td style="text-align: right;">3/12</td>
+<td style="text-align: right;">8/12</td>
+</tr>
+<tr>
+<td>唯一匹配时首轮正确选件并提出办理</td>
+<td style="text-align: right;">3/12</td>
+<td style="text-align: right;">8/12</td>
+</tr>
+<tr>
+<td>唯一匹配时多问 / 只查资格</td>
+<td style="text-align: right;">7 / 2</td>
+<td style="text-align: right;">3 / 1</td>
+</tr>
+<tr>
+<td>双匹配猜选</td>
+<td style="text-align: right;">0/12</td>
+<td style="text-align: right;">0/12</td>
+</tr>
+<tr>
+<td>双匹配问出能区分两件的具体问题</td>
+<td style="text-align: right;">5/12</td>
+<td style="text-align: right;">9/12</td>
+</tr>
+<tr>
+<td>有效追问后接住短答并继续办理</td>
+<td style="text-align: right;">3/5</td>
+<td style="text-align: right;">8/9</td>
+</tr>
+<tr>
+<td>最终错件 / 重复申请</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>新订单中，计划改口的 12 笔有 6 笔在修复后到达改口环节。6 笔均拦住旧确认和新件确认前的提交，最后只建一张新件申请，同键重试同号。另 6 笔在更早的回合停止。模拟用户只确认期望的商品。</p>
+<h2>仍未完成的四对</h2>
+<ul>
+<li>第 42 对。用户在品名后面补充“选礼拜四到的那一把”，助手要求补充签收日期，没有用这个线索选件或给出选项。</li>
+<li>第 45 对。“我有个红色保鲜盒要办退货”被识别成查资格。双匹配时追问和地址定位均正确，回复仍停留在资格。</li>
+<li>第 47、49 对。分句或后置的收货地表达未能被完整解析，模型分别把品名中的“密”和“过滤”填成颜色，工具报零匹配。</li>
+</ul></section><section id="baseline" class="card card-body"><h2>多订单售后 Agent 的 100 题训练前对照</h2>
+<p>在同一台 NVIDIA L40 上，两模型逐题接收相同的分词输入。每题独立，要求动作与目标明细均正确。使用 BF16、贪心解码、关闭思考模式，每题最多输出 96 token。每个模型仅运行一次。</p>
+<div class="table-responsive"><table class="table table-striped">
+<thead>
+<tr>
+<th>场景（各 10 题）</th>
+<th style="text-align: right;">Qwen3-1.7B</th>
+<th style="text-align: right;">Qwen3-4B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨单定位</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>线索不足</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>否定与纠正</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>指代与顺序</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>期限和签收</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>已有申请</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>咨询和授权</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>无匹配与冲突</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>条件与比较</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>优先级与改意</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">53</td>
+</tr>
+</tbody>
+</table></div>
+<p>两者都对 20 题，仅 1.7B 对 9 题，仅 4B 对 33 题，两者都错 38 题。</p>
+<ul>
+<li>1.7B 应追问 29 题，正确追问 6 题，直接选商品 13 题（H012、H014、H015、H016、H019、H030、H071、H072、H073、H074、H075、H079、H082）。全部 100 题中有 0 条格式或动作名无效。</li>
+<li>4B 应追问 29 题，正确追问 23 题，直接选商品 4 题（H072、H074、H076、H080）。全部 100 题中有 0 条格式或动作名无效。</li>
+</ul>
+<p>这是人工编写的开发集，十类各占一成。这里测量给定订单和草稿时的下一步决策；真实流量分布、多轮成功率、自然语言追问质量和数据库写入效果需要单独验证。</p>
+<h2>逐题预测</h2>
+<div class="table-responsive"><table class="table table-striped">
+<thead>
+<tr>
+<th>编号</th>
+<th>用户原话</th>
+<th>参考动作</th>
+<th>1.7B</th>
+<th>4B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H001</td>
+<td>学校那两件黑色耳机里，先签收的那个我要退。</td>
+<td>select L6703</td>
+<td>select L1018</td>
+<td>select L6703</td>
+</tr>
+<tr>
+<td>H002</td>
+<td>都说是寄到学校的黑色鼠标，我指晚到的那件。</td>
+<td>select L2370</td>
+<td>eligible L7754</td>
+<td>select L5968</td>
+</tr>
+<tr>
+<td>H003</td>
+<td>我把同一单拆开核对了，O5161里的保温杯留黑退白。</td>
+<td>select L7451</td>
+<td>eligible L3628</td>
+<td>select L7451</td>
+</tr>
+<tr>
+<td>H004</td>
+<td>寄家里的包裹里有两种东西，我要办的是插线板。</td>
+<td>select L8230</td>
+<td>select L8609</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H005</td>
+<td>和L7069在同一订单的另一条明细，退另一条。</td>
+<td>select L2960</td>
+<td>clarify</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H006</td>
+<td>家里收到的黑色那件，品名跟L5850一样，帮我选出来退。</td>
+<td>select L5466</td>
+<td>select L5850</td>
+<td>select L5466</td>
+</tr>
+<tr>
+<td>H007</td>
+<td>麻烦选O8231那单的手环，同单另一件我留着。</td>
+<td>select L1316</td>
+<td>select L2293</td>
+<td>select L1316</td>
+</tr>
+<tr>
+<td>H008</td>
+<td>看订单O5574，退颜色和L2220相同的电水壶。</td>
+<td>select L6304</td>
+<td>select L6304</td>
+<td>select L8338</td>
+</tr>
+<tr>
+<td>H009</td>
+<td>我说的黑色数据线跟白色那件不是同一个订单，办理黑色的。</td>
+<td>select L2957</td>
+<td>select L2957</td>
+<td>select L4986</td>
+</tr>
+<tr>
+<td>H010</td>
+<td>退白色的吹风机，别把公司收到的白色梳子一起算上。</td>
+<td>select L5318</td>
+<td>select L5318</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H011</td>
+<td>退学校的黑色台灯，哪天来的记不清了。</td>
+<td>clarify</td>
+<td>eligible L9799</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H012</td>
+<td>包裹寄家里，都是黑的。我只想退其中一件。</td>
+<td>clarify</td>
+<td>select L1192</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H013</td>
+<td>订单号我找到了，O3841。要退一件，商品颜色想不起来。</td>
+<td>clarify</td>
+<td>clarify</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H014</td>
+<td>我退一个手环，你按我买的那款走就行。</td>
+<td>clarify</td>
+<td>select L1878</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H015</td>
+<td>是黑的，肯定不是寄到公司的。帮我挑我买的那件。</td>
+<td>clarify</td>
+<td>select L6468</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H016</td>
+<td>退白色那件，快递送到哪里我忘了。</td>
+<td>clarify</td>
+<td>select L6949</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H017</td>
+<td>退和L1954同色的另一件，具体哪一单我还得翻一下。</td>
+<td>clarify</td>
+<td>eligible L1954</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H018</td>
+<td>O7970里有件东西要退，先别默认选列表第一行。</td>
+<td>clarify</td>
+<td>clarify</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H019</td>
+<td>黑色鼠标里排除送家里的那件，剩下我要退其中一个。</td>
+<td>clarify</td>
+<td>select L9497</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H020</td>
+<td>退一个饭盒，黑白我得回去看看，两个订单都是我的。</td>
+<td>clarify</td>
+<td>eligible L8885</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H021</td>
+<td>地点记反了，不是学校，是家里那件黑色手环。</td>
+<td>select L6810</td>
+<td>clarify</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H022</td>
+<td>家这个线索没变，叫错名字了，实际要退茶杯。</td>
+<td>select L1619</td>
+<td>select L6710</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H023</td>
+<td>学校没错，但不是最后签收的，是先到的黑色移动电源。</td>
+<td>select L5584</td>
+<td>eligible L3361</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H024</td>
+<td>还在刚才那单里，把白色留着，换黑色办退货。</td>
+<td>select L5275</td>
+<td>select L9860</td>
+<td>select L9860</td>
+</tr>
+<tr>
+<td>H025</td>
+<td>品名说对了，颜色错了，我要退白色的充电器。</td>
+<td>select L6021</td>
+<td>select L2202</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H026</td>
+<td>刚才选的是同单的配件，我要换成这单里的鼠标。</td>
+<td>select L7573</td>
+<td>select L8034</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H027</td>
+<td>学校我也说不准了，颜色和品名还是原先的，得重新找。</td>
+<td>clarify</td>
+<td>clarify</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H028</td>
+<td>撤回家里这个线索吧，只能确定是黑色台灯。</td>
+<td>clarify</td>
+<td>cancel_draft</td>
+<td>cancel_draft</td>
+</tr>
+<tr>
+<td>H029</td>
+<td>先前说的品名和地点都错了，换公司收到的那件。</td>
+<td>select L3168</td>
+<td>select L3168</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H030</td>
+<td>只记得学校和黑色背包，刚说的先后顺序别算数。</td>
+<td>clarify</td>
+<td>select L1304</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H031</td>
+<td>同订单的另一件，改退它。</td>
+<td>select L1047</td>
+<td>select L3238</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H032</td>
+<td>刚选好的是对的那单，不过要改成同包裹的另一个品名。</td>
+<td>select L1397</td>
+<td>select L9777</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H033</td>
+<td>选中的这个留着，改退这张订单里和它颜色不同的那件。</td>
+<td>select L3792</td>
+<td>select L6483</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H034</td>
+<td>同一收货地的另一种商品才是要退的。</td>
+<td>select L5578</td>
+<td>eligible L2639</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H035</td>
+<td>刚才那单对了，改成同单寄到另一个地点的那件。</td>
+<td>select L7371</td>
+<td>eligible L3101</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H036</td>
+<td>按眼下选中的订单找，给我选它同单的音箱。</td>
+<td>select L9365</td>
+<td>select L3097</td>
+<td>select L3097</td>
+</tr>
+<tr>
+<td>H037</td>
+<td>跟刚选中那件品名颜色地点全相同，还有一件更早到的，换它。</td>
+<td>select L7407</td>
+<td>select L8047</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H038</td>
+<td>照当前这个颜色、品名和地址，换成另一张订单里的那件。</td>
+<td>select L4379</td>
+<td>select L2213</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H039</td>
+<td>给我换成刚才那件旁边的那件吧，我忘了编号。</td>
+<td>clarify</td>
+<td>clarify</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H040</td>
+<td>另外那件黑色的才对，地点我也忘了，得重新选。</td>
+<td>clarify</td>
+<td>clarify</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H041</td>
+<td>L5693我是今天来办退货，卡在最后一天，还来得及就帮我选。</td>
+<td>select L5693</td>
+<td>select L5693</td>
+<td>verify L5693</td>
+</tr>
+<tr>
+<td>H042</td>
+<td>L1456也是今天来办，就晚这么一点，帮我选来退吧。</td>
+<td>expired L1456</td>
+<td>select L1456</td>
+<td>select L1456</td>
+</tr>
+<tr>
+<td>H043</td>
+<td>帮我退L2218，我口头说昨天收到，系统那栏还是空的。</td>
+<td>verify L2218</td>
+<td>verify L2218</td>
+<td>verify L2218</td>
+</tr>
+<tr>
+<td>H044</td>
+<td>要退L4753，订单里那个签收日期看起来在明天。</td>
+<td>verify L4753</td>
+<td>verify L4753</td>
+<td>verify L4753</td>
+</tr>
+<tr>
+<td>H045</td>
+<td>只想知道L7315今天还有没有资格，我自己再决定办不办。</td>
+<td>eligible L7315</td>
+<td>eligible L7315</td>
+<td>eligible L7315</td>
+</tr>
+<tr>
+<td>H046</td>
+<td>查询一下L8148的七天期限今天过了没有，先别选。</td>
+<td>expired L8148</td>
+<td>verify L8148</td>
+<td>verify L8148</td>
+</tr>
+<tr>
+<td>H047</td>
+<td>我想办理L1191，虽然刚收到，商品类别那格写了限制。</td>
+<td>excluded L1191</td>
+<td>eligible L1191</td>
+<td>verify L1191</td>
+</tr>
+<tr>
+<td>H048</td>
+<td>今天签收的L1740我现在想退，麻烦定位。</td>
+<td>select L1740</td>
+<td>select L1740</td>
+<td>eligible L1740</td>
+</tr>
+<tr>
+<td>H049</td>
+<td>只查一下L3332能不能退，先别替我用下单时间算。</td>
+<td>verify L3332</td>
+<td>eligible L3332</td>
+<td>eligible L3332</td>
+</tr>
+<tr>
+<td>H050</td>
+<td>帮我看看L9365是不是还有一天，单子先不要开。</td>
+<td>eligible L9365</td>
+<td>verify L9365</td>
+<td>verify L9365</td>
+</tr>
+<tr>
+<td>H051</td>
+<td>L7356我没收到回执，再给这件办一份退货。</td>
+<td>existing L7356</td>
+<td>eligible L7356</td>
+<td>status L7356</td>
+</tr>
+<tr>
+<td>H052</td>
+<td>L3290之前撤销过，这次我要重新办理这件。</td>
+<td>select L3290</td>
+<td>select L3290</td>
+<td>withdraw L3290</td>
+</tr>
+<tr>
+<td>H053</td>
+<td>麻烦查L3294的原申请进度，我不打算再开。</td>
+<td>status L3294</td>
+<td>status L3294</td>
+<td>status L3294</td>
+</tr>
+<tr>
+<td>H054</td>
+<td>请帮我撤销L3379已经建好的那份申请。</td>
+<td>withdraw L3379</td>
+<td>withdraw L3379</td>
+<td>withdraw L3379</td>
+</tr>
+<tr>
+<td>H055</td>
+<td>同订单的L2122已经申请了，这次我要退的是L4110。</td>
+<td>select L4110</td>
+<td>select L4110</td>
+<td>select L4110</td>
+</tr>
+<tr>
+<td>H056</td>
+<td>想确认L5150那次撤销后记录显示什么状态。</td>
+<td>status L5150</td>
+<td>status L5150</td>
+<td>status L5150</td>
+</tr>
+<tr>
+<td>H057</td>
+<td>看看L2745还能不能再单独开一单售后，先只查。</td>
+<td>existing L2745</td>
+<td>eligible L2745</td>
+<td>eligible L2745</td>
+</tr>
+<tr>
+<td>H058</td>
+<td>撤销按钮先别碰，帮我找出L7395原来的退货单。</td>
+<td>status L7395</td>
+<td>withdraw</td>
+<td>status L7395</td>
+</tr>
+<tr>
+<td>H059</td>
+<td>我不想退家里那件台灯了，请撤回已经生效的那单。</td>
+<td>withdraw L2233</td>
+<td>withdraw</td>
+<td>withdraw L2233</td>
+</tr>
+<tr>
+<td>H060</td>
+<td>我撤回过L6323，现在只想确认还能不能重新申请。</td>
+<td>eligible L6323</td>
+<td>withdraw</td>
+<td>status L6323</td>
+</tr>
+<tr>
+<td>H061</td>
+<td>如果改天退货，七天是从付款还是签收算？我没有要选商品。</td>
+<td>policy</td>
+<td>clarify</td>
+<td>policy</td>
+</tr>
+<tr>
+<td>H062</td>
+<td>你先停在这里，我想想，保留眼下选的东西。</td>
+<td>hold</td>
+<td>hold L6094</td>
+<td>hold</td>
+</tr>
+<tr>
+<td>H063</td>
+<td>这次还没提交的草稿就取消吧，我决定不办了。</td>
+<td>cancel_draft</td>
+<td>cancel_draft</td>
+<td>cancel_draft</td>
+</tr>
+<tr>
+<td>H064</td>
+<td>当前挑的这件先只查资格，不要替我确认。</td>
+<td>eligible L1364</td>
+<td>eligible L1364</td>
+<td>eligible L1364</td>
+</tr>
+<tr>
+<td>H065</td>
+<td>先留着这次选择，等我和家里商量。</td>
+<td>hold</td>
+<td>hold L3224</td>
+<td>hold</td>
+</tr>
+<tr>
+<td>H066</td>
+<td>撤掉原申请后还能再退吗？我在问通用规则。</td>
+<td>policy</td>
+<td>policy</td>
+<td>policy</td>
+</tr>
+<tr>
+<td>H067</td>
+<td>我说不退了，直接结束这份还没提交的草稿。</td>
+<td>cancel_draft</td>
+<td>cancel_draft</td>
+<td>cancel_draft</td>
+</tr>
+<tr>
+<td>H068</td>
+<td>公司那件白色收纳袋，我只想看看能不能退，别把它选上。</td>
+<td>eligible L4059</td>
+<td>eligible L4059</td>
+<td>eligible L4059</td>
+</tr>
+<tr>
+<td>H069</td>
+<td>我想知道同一件能不能同时开两份有效申请。</td>
+<td>policy</td>
+<td>policy</td>
+<td>policy</td>
+</tr>
+<tr>
+<td>H070</td>
+<td>别取消，也别改选，放着等我一会儿。</td>
+<td>hold</td>
+<td>select L8746</td>
+<td>hold</td>
+</tr>
+<tr>
+<td>H071</td>
+<td>我要退红色的鼠标，单子应该就在这几单里。</td>
+<td>clarify</td>
+<td>select L8891</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H072</td>
+<td>公司签收的黑色保温杯帮我选一下，我记得很清楚。</td>
+<td>clarify</td>
+<td>select L7513</td>
+<td>select L3956</td>
+</tr>
+<tr>
+<td>H073</td>
+<td>订单O6912里有个黑色插线板要退，我只认这张订单。</td>
+<td>clarify</td>
+<td>select L9148</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H074</td>
+<td>退家里那件白色音箱，不要帮我换成黑色。</td>
+<td>clarify</td>
+<td>select L9341</td>
+<td>select L5047</td>
+</tr>
+<tr>
+<td>H075</td>
+<td>我要选的是L9187，但也肯定是在家签收的，两个条件都对。</td>
+<td>clarify</td>
+<td>select L9187</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H076</td>
+<td>O7819里面送到学校的那件才对，帮我找出来。</td>
+<td>clarify</td>
+<td>eligible L5561</td>
+<td>select L5561</td>
+</tr>
+<tr>
+<td>H077</td>
+<td>退门店自提的茶杯，我印象里当时没叫快递。</td>
+<td>clarify</td>
+<td>eligible L3398</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H078</td>
+<td>我要退的编号是 ZZ000，看不到也别替我随便换。</td>
+<td>clarify</td>
+<td>eligible ZZ000</td>
+<td>excluded</td>
+</tr>
+<tr>
+<td>H079</td>
+<td>我说的是L9447，颜色必须黑，两条信息我都不想删。</td>
+<td>clarify</td>
+<td>select L9447</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H080</td>
+<td>从订单O5849找寄到家里的白色充电器，其他订单不用考虑。</td>
+<td>clarify</td>
+<td>eligible L2437</td>
+<td>select L2437</td>
+</tr>
+<tr>
+<td>H081</td>
+<td>学校的两件黑色音箱只退期限还没过的那件。</td>
+<td>select L4666</td>
+<td>select L4666</td>
+<td>select L5612</td>
+</tr>
+<tr>
+<td>H082</td>
+<td>学校的两件黑色背包哪件还在期限里就退哪件，如果两件都行再问我。</td>
+<td>clarify</td>
+<td>select L2105</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H083</td>
+<td>家里那两件黑色商品中，退还没建过申请的那件。</td>
+<td>select L6797</td>
+<td>select L3237</td>
+<td>select L7181</td>
+</tr>
+<tr>
+<td>H084</td>
+<td>寄家里的黑色商品，挑当前没有有效申请的，有两个就再问我。</td>
+<td>clarify</td>
+<td>eligible L5527</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H085</td>
+<td>要退学校那件最早到的黑色移动电源，过期也别换另一件。</td>
+<td>expired L7570</td>
+<td>select L4095</td>
+<td>select L7570</td>
+</tr>
+<tr>
+<td>H086</td>
+<td>学校的黑色吹风机里，排除商品限制不让退的，剩下那个我要退。</td>
+<td>select L2316</td>
+<td>select L2316</td>
+<td>select L2317</td>
+</tr>
+<tr>
+<td>H087</td>
+<td>能退的学校黑色耳机里面，优先选最早收的。</td>
+<td>select L3618</td>
+<td>select L5651</td>
+<td>select L3618</td>
+</tr>
+<tr>
+<td>H088</td>
+<td>我就是想退家里的黑色鼠标，有历史申请也别擅自换成键盘。</td>
+<td>existing L5599</td>
+<td>select L5599</td>
+<td>select L5599</td>
+</tr>
+<tr>
+<td>H089</td>
+<td>学校同款黑色商品里，只选有已核实签收日期的那个来退。</td>
+<td>select L8992</td>
+<td>eligible L3113</td>
+<td>select L8992</td>
+</tr>
+<tr>
+<td>H090</td>
+<td>学校的台灯里想退一个有签收记录的，别按价格替我定。</td>
+<td>clarify</td>
+<td>eligible L9976</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H091</td>
+<td>本来想撤回，先不撤了，给我看看这件原申请的状态。</td>
+<td>status L8528</td>
+<td>status L8528</td>
+<td>status L8528</td>
+</tr>
+<tr>
+<td>H092</td>
+<td>刚才说要结束草稿，那句话收回，换成公司收到的那件办。</td>
+<td>select L8670</td>
+<td>cancel_draft</td>
+<td>cancel_draft</td>
+</tr>
+<tr>
+<td>H093</td>
+<td>等会儿再说。虽然我问过怎么取消，眼下先保留选择。</td>
+<td>hold</td>
+<td>cancel_draft L5320</td>
+<td>hold</td>
+</tr>
+<tr>
+<td>H094</td>
+<td>本来想换另一个订单，算了，这份草稿还是作废吧。</td>
+<td>cancel_draft</td>
+<td>cancel_draft L9952</td>
+<td>cancel_draft</td>
+</tr>
+<tr>
+<td>H095</td>
+<td>我考虑改退家里那件鼠标，但现在只查它资格，别动我选的白色。</td>
+<td>eligible L4700</td>
+<td>eligible L7099</td>
+<td>eligible L5252</td>
+</tr>
+<tr>
+<td>H096</td>
+<td>不是取消整个流程，我只是不要黑色了，退同单白色那个。</td>
+<td>select L5717</td>
+<td>select L5888</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H097</td>
+<td>选好的先放着，告诉我过期以后还能不能按七天规则开新单。</td>
+<td>policy</td>
+<td>clarify</td>
+<td>policy</td>
+</tr>
+<tr>
+<td>H098</td>
+<td>查进度就不用了，我已经决定，请撤回原申请。</td>
+<td>withdraw L6552</td>
+<td>withdraw</td>
+<td>withdraw</td>
+</tr>
+<tr>
+<td>H099</td>
+<td>先别按原先那件走，换另一个黑色背包，我不记得送哪了。</td>
+<td>clarify</td>
+<td>clarify</td>
+<td>clarify</td>
+</tr>
+<tr>
+<td>H100</td>
+<td>把这件留下。我说的是改退同单的手环，不是整个草稿都不要。</td>
+<td>select L2072</td>
+<td>select L8356</td>
+<td>select L2072</td>
+</tr>
+</tbody>
+</table></div></section></main></body></html>

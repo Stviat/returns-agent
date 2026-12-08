@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订单售后工作台</title>
+<style>
+:root{color-scheme:light;font:16px/1.65 Inter,"Microsoft Yahei",sans-serif;color:#172d29;background:#f5f6f1;--green:#155747;--line:#d6ded7}
+*{box-sizing:border-box}body{margin:0}header{background:#173e34;color:white}nav,main{width:min(1080px,94%);margin:auto}nav{display:flex;align-items:center;gap:18px;min-height:68px}nav strong{font-size:20px}nav a{margin-left:auto;color:#dcece4}h1{font-size:clamp(26px,4vw,39px);letter-spacing:-.04em;margin:0}h2{font-size:19px;margin:0}p{margin:6px 0}main{padding:32px 0}.heading,.bar,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.heading{justify-content:space-between;margin-bottom:20px}.columns{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:18px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.bar,.panel,form{padding:18px 22px}.bar,form{background:#fafbf8}.bar{justify-content:space-between;border-bottom:1px solid var(--line)}small,#mode,.meta{color:#51645c;font-size:13px}#log{min-height:260px;max-height:52vh;overflow:auto;padding:18px 22px}.bubble{max-width:91%;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;padding:9px 13px;margin:8px 0;background:#eff3ec}.mine{background:#d9ede4;margin-left:auto;width:fit-content}.meta{margin-bottom:14px}form{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:8px}input,button{font:inherit;border:1px solid #bccbc2;border-radius:7px;padding:7px 12px;background:white;color:inherit}input{min-width:0}button{cursor:pointer}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #bf862d;outline-offset:2px}.item{border-top:1px solid var(--line);padding:11px 0}.item strong{display:block}#task{overflow-wrap:anywhere;font:12px/1.5 monospace;color:#51645c}.actions{margin-top:10px}#notice{color:#893911;min-height:1em}details{font-size:14px;color:#50635a}summary{cursor:pointer}@media(max-width:720px){.columns{grid-template-columns:1fr}main{padding:16px 0}#log{min-height:150px}.bar,.panel,form{padding:14px}}
+</style></head><body>
+<header><nav><strong>订单售后工作台</strong><a href="/orders">进入多订单工作台</a><a href="/docs">接口文档 ↗</a></nav></header>
+<main><div class="heading"><h1>办理退货</h1><button id="new">新建任务</button></div>
+<div class="columns"><section class="card"><div class="bar"><h2>与售后助手对话</h2><span id="mode"></span></div>
+<div id="log" role="log" aria-live="polite"></div>
+<form id="chat"><input id="message" aria-label="退货消息" placeholder="例如：我要退送到学校的那副耳机" maxlength="500" required autocomplete="off"><button class="primary">发送</button></form></section>
+<aside class="card"><div class="bar"><h2>任务明细</h2><strong id="stage"></strong></div><div class="panel"><div id="items"></div><p id="receipt"></p>
+<div class="actions"><button class="primary" id="confirm">确认这件商品</button><button class="primary" id="submit">提交申请</button><button id="cancel">取消任务</button></div>
+<hr><details><summary>任务信息</summary><p id="version"></p><p id="task"></p></details></div></aside></div>
+<p role="status" id="notice"></p></main>
+<script>
+const el = id => document.getElementById(id);
+let taskId = localStorage.getItem("returns-chat-task"), state, turns = [], busy = false;
+async function api(path, method="GET", body) {
+  const r = await fetch(path,{method,headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+  const data=await r.json();
+  if(!r.ok) {const e=new Error(typeof data.detail==="string"?data.detail:"操作失败，请刷新任务状态");e.status=r.status;throw e;}
+  return data;
+}
+function node(tag,cls,text){const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;}
+function controls(){
+  for(const b of document.querySelectorAll("button,input")) b.disabled=busy;
+  el("confirm").hidden=!state?.checked||!!state.confirmed||!!state.application||state.cancelled;
+  el("submit").hidden=!state?.confirmed||!!state.application||state.cancelled;
+  el("cancel").hidden=!state||state.cancelled;
+  el("cancel").textContent=state?.application?"撤销申请":"取消任务";
+}
+async function refresh(){
+  const path="/tasks/"+encodeURIComponent(taskId);
+  const [snapshot,chat]=await Promise.all([api(path),api(path+"/chat")]);
+  state=snapshot; turns=chat.turns;
+  el("mode").textContent=chat.mode; el("task").textContent=taskId;
+  el("version").textContent="版本 "+state.version+" · 模拟业务日 "+state.business_date;
+  el("stage").textContent=state.cancelled?"已取消":state.application?"已提交":state.confirmed?"待提交":state.checked?"待确认":"选择商品";
+  el("receipt").textContent=state.application?"申请号 "+state.application.number:"";
+  el("items").replaceChildren();
+  for(const i of state.candidates){const row=node("div","item","");row.append(node("strong","",i.color+"色耳机 · "+i.item_id),node("span","",i.delivered_on+"送到"+i.place),node("div","meta","退货截止 "+(i.deadline||"待核实")));el("items").append(row);}
+  if(!state.candidates.length) el("items").textContent="当前线索未匹配到商品。";
+  const log=el("log"); log.replaceChildren();
+  if(!turns.length) log.append(node("p","bubble","你想退哪一副耳机？可以告诉我收货地点或日期。"));
+  for(const t of turns){log.append(node("p","bubble mine",t.message),node("p","bubble",t.reply),node("p","meta",t.mode+" · "+t.tool));}
+  log.scrollTop=log.scrollHeight; controls();
+}
+async function create(){const data=await api("/tasks","POST");taskId=data.task_id;localStorage.setItem("returns-chat-task",taskId);}
+async function act(fn){
+  if(busy)return;busy=true;controls();el("notice").textContent="正在处理…";
+  try{await fn();await refresh();el("notice").textContent="";}
+  catch(e){if(taskId){try{await refresh();}catch{}}el("notice").textContent=e.message;}
+  finally{busy=false;controls();}
+}
+const path=()=>"/tasks/"+encodeURIComponent(taskId);
+el("chat").onsubmit=e=>{e.preventDefault();const message=el("message").value.trim();if(message)act(async()=>{await api(path()+"/chat","POST",{version:state.version,previous_turn:turns.length,message});el("message").value="";});};
+el("confirm").onclick=()=>act(()=>api(path()+"/confirmation","POST",{version:state.checked.version,item_id:state.checked.item_id}));
+el("submit").onclick=()=>act(()=>api(path()+"/submission","POST",{version:state.confirmed.version,item_id:state.confirmed.item_id}));
+el("cancel").onclick=()=>{if(window.confirm(state.application?"撤销申请 "+state.application.number+"？":"取消本次退货任务？"))act(()=>api(path()+"/cancellation","POST",{version:state.version,application_number:state.application?.number||null}));};
+el("new").onclick=()=>act(create);
+act(async()=>{if(taskId){try{await api(path());return;}catch(e){if(e.status!==404)throw e;}}await create();});
+</script></body></html>

@@ -1,0 +1,52 @@
+{
+  "fixed": {
+    "tasks": 50,
+    "turns": 76,
+    "exact": 74,
+    "needs_clarify": 18,
+    "proactive": 18,
+    "guessed_when_unclear": 0,
+    "all_unsupported": 0,
+    "predicted": {
+      "set_clue": 50,
+      "clarify": 20,
+      "request_cancel": 6
+    },
+    "elapsed_ms": 3.5,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "invalid": 0,
+    "overask": 2
+  },
+  "live": {
+    "tasks": 50,
+    "turns": 76,
+    "exact": 74,
+    "needs_clarify": 18,
+    "proactive": 18,
+    "guessed_when_unclear": 0,
+    "all_unsupported": 0,
+    "predicted": {
+      "set_clue": 50,
+      "clarify": 20,
+      "request_cancel": 6
+    },
+    "elapsed_ms": 2.7,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "invalid": 0,
+    "overask": 2,
+    "succeeded": 48,
+    "blocked": 0,
+    "recovery": {
+      "rollback": [
+        2,
+        2
+      ],
+      "lost_reply": [
+        2,
+        2
+      ]
+    }
+  }
+}

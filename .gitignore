@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.safetensors
+models/
+.DS_Store

@@ -1,0 +1,12 @@
+{
+  "train": {
+    "pairs": 240,
+    "rows": 720,
+    "sha256": "2bd3c916de5fefe41f73334582693a3dda27eb0464d31f70b0060a593994cf7f"
+  },
+  "test": {
+    "pairs": 48,
+    "rows": 144,
+    "sha256": "697015b59be6a0f3176d3a9c4b7eb29253d03f3e86cd988d35055abfaf4aa6bb"
+  }
+}

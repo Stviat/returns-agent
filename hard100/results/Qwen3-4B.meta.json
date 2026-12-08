@@ -1,0 +1,15 @@
+{
+  "model": "Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "dataset": "a6b00d5a83ba39f0da375ca6a73bd27d2c4d23afa23f99670893aca302ec2db2",
+  "prompt": "763cdf9e254b9b24aba89e1873ff808a9b4363f4e68c335fa673441482280ce0",
+  "evaluator": "15e88bf6be9b92257d30db891176fde7ae9340678a7f58dcf0b8c3cf1494097e",
+  "scene_code": "29859be69ee6c87cd7a46ba498a1660277da9ef7bc62d5da296b05727af48e98",
+  "gpu": "NVIDIA L40",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.17.0",
+  "decoding": "greedy",
+  "thinking": false,
+  "max_new_tokens": 96,
+  "precision": "bf16"
+}

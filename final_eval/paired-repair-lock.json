@@ -1,0 +1,31 @@
+{
+  "checkpoint": {
+    "base": "Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "dtype": "bf16",
+    "gpu": "NVIDIA L40",
+    "adapter_sha256": "42bc8801f6e6678fad36730f8c3e268e4037d54c02edf846afa84b471db28cf7",
+    "adapter_config_sha256": "c0b376176e9567223a5dbb7b298f03ace6291ac94fae20fca66502fbdd39c506"
+  },
+  "files": {
+    "policy.py": "238e5a42528c844dec650ab2900d15cfbae1da392596c7f60ce442501c52e695",
+    "return_store.py": "bcd2fd1e577b2ac9b05da0a35a571dffdccbb822b24b9e14970c72e290b025b4",
+    "returns_api.py": "3023c71ccc9219f3e9fa286a7fd2bb57a8804b09d5c8ebca14daa4718446f6e0",
+    "multi_orders.py": "7f8c6e35f55c94e08765908dbbf6b799d97838dd3a76b9a5cd7844be50c9e4ff",
+    "candidate_tool.py": "9c73eb1e997248695e36de33dcb92db6758dc2107b7a6ee0fa17d29d837ac144",
+    "demo.py": "38929e918d11bd316f5e55c5cd878ffcd4e6cda1487c52146f477b30854ac739",
+    "chat_agent.py": "3258a48992b548cd887224bf550e8429859ee0ad314b9f4b0222233c479153e4",
+    "hard100/scenes.py": "29859be69ee6c87cd7a46ba498a1660277da9ef7bc62d5da296b05727af48e98",
+    "dialog_eval/run.py": "47fd1d4f31f53402e371b27256973be4ece8e54bc1086201169044d0c44cd071",
+    "final_eval/common.py": "782c9da7c4a18712703d54dfbe466add74d882b6ddb7a2f9c6591d1f8425c784",
+    "final_eval/worker.py": "dc3060df00a2c1df829a234f629c990203c1779b59020a2448b19b2ffd4d29d6",
+    "final_eval/blind_pairs.py": "9ac13c2686d1a72a7f2d4d8bf86aa365c1adc478040c503c39e36e645ca1910b",
+    "final_eval/blind_pairs_v1.json": "0c75b1e621e90d26f7fcaeffa0f8300fb2dcfed09a2e71800fd56295062130e1",
+    "requirements.txt": "9cd3649234cb7dec5ff0efb93f4a9d617086f2cfedd5c05e679ba41ceae7fe86",
+    "pair_v2/results/adapter/adapter_model.safetensors": "42bc8801f6e6678fad36730f8c3e268e4037d54c02edf846afa84b471db28cf7",
+    "pair_v2/results/adapter/adapter_config.json": "c0b376176e9567223a5dbb7b298f03ace6291ac94fae20fca66502fbdd39c506",
+    "final_eval/blind_v1_source/candidate_tool.py": "4b090de94b7f470796dc41d00a0e9351c943bf180a7f1080461ddf3f0929a6fc",
+    "final_eval/paired_repair.py": "92405078987c951abf40c2e7dbe0fb4ac83bfc9c47994d395ca911ab9831945c",
+    "final_eval/blind_pairs_v2.json": "89ec9bcc91f096e50de84c432a59332f86fa49b5f6a1317b7680cb2e17e9c457"
+  }
+}

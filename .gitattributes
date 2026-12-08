@@ -1,0 +1,7 @@
+* text=auto
+# 实验脚本与数据清单按原始字节校验，保留采集时的行尾。
+*.json -text
+*.jsonl -text
+*.py -text
+requirements.txt -text
+*.png binary
