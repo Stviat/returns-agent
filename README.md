@@ -116,6 +116,6 @@ python -B -m unittest discover -v
 
 ## 许可与第三方来源
 
-本项目自身尚未指定许可证。工作台随仓库分发的第三方界面文件各自沿用上游许可。模型权重需单独获取，具体版本和许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
+本项目的原创代码采用 [MIT 许可证](LICENSE)。工作台随仓库分发的第三方界面文件各自沿用上游许可。模型权重需单独获取，具体版本和许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 多订单页面直接改自 [Tabler 官方 Chat 页面](https://preview.tabler.io/chat.html)，保留侧栏、联系人列表、聊天气泡与输入区结构，将联系人替换为模拟订单明细。获取的上游 HTML 的 SHA-256 为 `9a6744cdf1163a46d8b7d64e6d1dba954d9f1c49d59504ea3bacce9a7883cbe2`。页面使用 [Tabler Core](https://github.com/tabler/tabler) 1.4.0。样式文件随仓库分发，由 FastAPI 直接提供，无需前端构建或外部 CDN。[Tabler MIT 许可证](static/vendor/tabler/LICENSE) · [Bootstrap MIT 许可证](static/vendor/tabler/LICENSE-bootstrap) · [Tabler Icons MIT 许可证](static/vendor/tabler/LICENSE-icons)
