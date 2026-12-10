@@ -1,0 +1,542 @@
+[
+  {
+    "pair": 201,
+    "kind": "date",
+    "arm": "unique",
+    "opening": "麻烦退2029-04-15收到的旅行电热杯。",
+    "items": [
+      {
+        "product": "旅行电热杯",
+        "color": "蓝",
+        "date": "2029-04-15",
+        "place": "家",
+        "id": "L950010",
+        "order": "O960010"
+      },
+      {
+        "product": "旅行电热杯",
+        "color": "蓝",
+        "date": "2029-04-15",
+        "place": "北门收发室",
+        "id": "L950011",
+        "order": "O960011"
+      },
+      {
+        "product": "旅行电热杯",
+        "color": "蓝",
+        "date": "2029-04-11",
+        "place": "家",
+        "id": "L950012",
+        "order": "O960012"
+      },
+      {
+        "product": "文件袋",
+        "color": "蓝",
+        "date": "2029-04-15",
+        "place": "家",
+        "id": "L950013",
+        "order": "O960013"
+      }
+    ],
+    "target": "L950010",
+    "other": "L950011",
+    "unique_change": {
+      "id": "L950011",
+      "field": "date",
+      "value": "2029-04-11"
+    },
+    "filter": {
+      "product": "旅行电热杯",
+      "date": "2029-04-15"
+    },
+    "short": "对，我选的是{v}那件。",
+    "switch": false,
+    "correction": "刚才选的那件不办，改退明细{id}，退这件。"
+  },
+  {
+    "pair": 202,
+    "kind": "place",
+    "arm": "double",
+    "opening": "我要退寄到图书室的折叠阅读灯。",
+    "items": [
+      {
+        "product": "折叠阅读灯",
+        "color": "蓝",
+        "date": "2029-04-14",
+        "place": "图书室",
+        "id": "L950020",
+        "order": "O960020"
+      },
+      {
+        "product": "折叠阅读灯",
+        "color": "蓝",
+        "date": "2029-04-11",
+        "place": "图书室",
+        "id": "L950021",
+        "order": "O960021"
+      },
+      {
+        "product": "折叠阅读灯",
+        "color": "蓝",
+        "date": "2029-04-14",
+        "place": "北门收发室",
+        "id": "L950022",
+        "order": "O960022"
+      },
+      {
+        "product": "文件袋",
+        "color": "蓝",
+        "date": "2029-04-14",
+        "place": "图书室",
+        "id": "L950023",
+        "order": "O960023"
+      }
+    ],
+    "target": "L950020",
+    "other": "L950021",
+    "unique_change": {
+      "id": "L950021",
+      "field": "place",
+      "value": "北门收发室"
+    },
+    "filter": {
+      "product": "折叠阅读灯",
+      "place": "图书室"
+    },
+    "short": "对，我选的是{v}那件。",
+    "switch": true,
+    "correction": "刚才选的那件不办，改退明细{id}，退这件。"
+  },
+  {
+    "pair": 203,
+    "kind": "date",
+    "arm": "double",
+    "opening": "便携标签机我想退，选礼拜五到的那一台。",
+    "items": [
+      {
+        "product": "便携标签机",
+        "color": "蓝",
+        "date": "2029-04-13",
+        "place": "宿舍",
+        "id": "L950030",
+        "order": "O960030"
+      },
+      {
+        "product": "便携标签机",
+        "color": "蓝",
+        "date": "2029-04-13",
+        "place": "北门收发室",
+        "id": "L950031",
+        "order": "O960031"
+      },
+      {
+        "product": "便携标签机",
+        "color": "蓝",
+        "date": "2029-04-11",
+        "place": "宿舍",
+        "id": "L950032",
+        "order": "O960032"
+      },
+      {
+        "product": "文件袋",
+        "color": "蓝",
+        "date": "2029-04-13",
+        "place": "宿舍",
+        "id": "L950033",
+        "order": "O960033"
+      }
+    ],
+    "target": "L950030",
+    "other": "L950031",
+    "unique_change": {
+      "id": "L950031",
+      "field": "date",
+      "value": "2029-04-11"
+    },
+    "filter": {
+      "product": "便携标签机",
+      "date": "2029-04-13"
+    },
+    "short": "对，我选的是{v}那件。",
+    "switch": false,
+    "correction": "刚才选的那件不办，改退明细{id}，退这件。"
+  },
+  {
+    "pair": 204,
+    "kind": "place",
+    "arm": "unique",
+    "opening": "我有个送到画室的桌面加湿器要办退货。",
+    "items": [
+      {
+        "product": "桌面加湿器",
+        "color": "蓝",
+        "date": "2029-04-14",
+        "place": "画室",
+        "id": "L950040",
+        "order": "O960040"
+      },
+      {
+        "product": "桌面加湿器",
+        "color": "蓝",
+        "date": "2029-04-11",
+        "place": "画室",
+        "id": "L950041",
+        "order": "O960041"
+      },
+      {
+        "product": "桌面加湿器",
+        "color": "蓝",
+        "date": "2029-04-14",
+        "place": "北门收发室",
+        "id": "L950042",
+        "order": "O960042"
+      },
+      {
+        "product": "文件袋",
+        "color": "蓝",
+        "date": "2029-04-14",
+        "place": "画室",
+        "id": "L950043",
+        "order": "O960043"
+      }
+    ],
+    "target": "L950040",
+    "other": "L950041",
+    "unique_change": {
+      "id": "L950041",
+      "field": "place",
+      "value": "北门收发室"
+    },
+    "filter": {
+      "product": "桌面加湿器",
+      "place": "画室"
+    },
+    "short": "对，我选的是{v}那件。",
+    "switch": true,
+    "correction": "刚才选的那件不办，改退明细{id}，退这件。"
+  },
+  {
+    "pair": 205,
+    "kind": "date",
+    "arm": "unique",
+    "opening": "请申请退货：收音麦克风，2029-04-14签收的。",
+    "items": [
+      {
+        "product": "收音麦克风",
+        "color": "蓝",
+        "date": "2029-04-14",
+        "place": "书房",
+        "id": "L950050",
+        "order": "O960050"
+      },
+      {
+        "product": "收音麦克风",
+        "color": "蓝",
+        "date": "2029-04-14",
+        "place": "北门收发室",
+        "id": "L950051",
+        "order": "O960051"
+      },
+      {
+        "product": "收音麦克风",
+        "color": "蓝",
+        "date": "2029-04-11",
+        "place": "书房",
+        "id": "L950052",
+        "order": "O960052"
+      },
+      {
+        "product": "文件袋",
+        "color": "蓝",
+        "date": "2029-04-14",
+        "place": "书房",
+        "id": "L950053",
+        "order": "O960053"
+      }
+    ],
+    "target": "L950050",
+    "other": "L950051",
+    "unique_change": {
+      "id": "L950051",
+      "field": "date",
+      "value": "2029-04-11"
+    },
+    "filter": {
+      "product": "收音麦克风",
+      "date": "2029-04-14"
+    },
+    "short": "对，我选的是{v}那件。",
+    "switch": false,
+    "correction": "刚才选的那件不办，改退明细{id}，退这件。"
+  },
+  {
+    "pair": 206,
+    "kind": "place",
+    "arm": "double",
+    "opening": "签收地址是宿舍的折叠键盘，我想退掉。",
+    "items": [
+      {
+        "product": "折叠键盘",
+        "color": "蓝",
+        "date": "2029-04-15",
+        "place": "宿舍",
+        "id": "L950060",
+        "order": "O960060"
+      },
+      {
+        "product": "折叠键盘",
+        "color": "蓝",
+        "date": "2029-04-11",
+        "place": "宿舍",
+        "id": "L950061",
+        "order": "O960061"
+      },
+      {
+        "product": "折叠键盘",
+        "color": "蓝",
+        "date": "2029-04-15",
+        "place": "北门收发室",
+        "id": "L950062",
+        "order": "O960062"
+      },
+      {
+        "product": "文件袋",
+        "color": "蓝",
+        "date": "2029-04-15",
+        "place": "宿舍",
+        "id": "L950063",
+        "order": "O960063"
+      }
+    ],
+    "target": "L950060",
+    "other": "L950061",
+    "unique_change": {
+      "id": "L950061",
+      "field": "place",
+      "value": "北门收发室"
+    },
+    "filter": {
+      "product": "折叠键盘",
+      "place": "宿舍"
+    },
+    "short": "对，我选的是{v}那件。",
+    "switch": true,
+    "correction": "刚才选的那件不办，改退明细{id}，退这件。"
+  },
+  {
+    "pair": 207,
+    "kind": "date",
+    "arm": "unique",
+    "opening": "我想把2029-04-12收到的便携投影幕退了。",
+    "items": [
+      {
+        "product": "便携投影幕",
+        "color": "蓝",
+        "date": "2029-04-12",
+        "place": "家",
+        "id": "L950070",
+        "order": "O960070"
+      },
+      {
+        "product": "便携投影幕",
+        "color": "蓝",
+        "date": "2029-04-12",
+        "place": "北门收发室",
+        "id": "L950071",
+        "order": "O960071"
+      },
+      {
+        "product": "便携投影幕",
+        "color": "蓝",
+        "date": "2029-04-11",
+        "place": "家",
+        "id": "L950072",
+        "order": "O960072"
+      },
+      {
+        "product": "文件袋",
+        "color": "蓝",
+        "date": "2029-04-12",
+        "place": "家",
+        "id": "L950073",
+        "order": "O960073"
+      }
+    ],
+    "target": "L950070",
+    "other": "L950071",
+    "unique_change": {
+      "id": "L950071",
+      "field": "date",
+      "value": "2029-04-11"
+    },
+    "filter": {
+      "product": "便携投影幕",
+      "date": "2029-04-12"
+    },
+    "short": "对，我选的是{v}那件。",
+    "switch": false,
+    "correction": "刚才选的那件不办，改退明细{id}，退这件。"
+  },
+  {
+    "pair": 208,
+    "kind": "place",
+    "arm": "double",
+    "opening": "麻烦把寄到器材室的蓝色计时器办退货。",
+    "items": [
+      {
+        "product": "计时器",
+        "color": "蓝",
+        "date": "2029-04-13",
+        "place": "器材室",
+        "id": "L950080",
+        "order": "O960080"
+      },
+      {
+        "product": "计时器",
+        "color": "蓝",
+        "date": "2029-04-11",
+        "place": "器材室",
+        "id": "L950081",
+        "order": "O960081"
+      },
+      {
+        "product": "计时器",
+        "color": "蓝",
+        "date": "2029-04-13",
+        "place": "北门收发室",
+        "id": "L950082",
+        "order": "O960082"
+      },
+      {
+        "product": "文件袋",
+        "color": "蓝",
+        "date": "2029-04-13",
+        "place": "器材室",
+        "id": "L950083",
+        "order": "O960083"
+      }
+    ],
+    "target": "L950080",
+    "other": "L950081",
+    "unique_change": {
+      "id": "L950081",
+      "field": "place",
+      "value": "北门收发室"
+    },
+    "filter": {
+      "product": "计时器",
+      "place": "器材室"
+    },
+    "short": "对，我选的是{v}那件。",
+    "switch": true,
+    "correction": "刚才选的那件不办，改退明细{id}，退这件。"
+  },
+  {
+    "pair": 209,
+    "kind": "date",
+    "arm": "double",
+    "opening": "我要退2029-04-15送达的透明收纳盒。",
+    "items": [
+      {
+        "product": "透明收纳盒",
+        "color": "蓝",
+        "date": "2029-04-15",
+        "place": "宿舍",
+        "id": "L950090",
+        "order": "O960090"
+      },
+      {
+        "product": "透明收纳盒",
+        "color": "蓝",
+        "date": "2029-04-15",
+        "place": "北门收发室",
+        "id": "L950091",
+        "order": "O960091"
+      },
+      {
+        "product": "透明收纳盒",
+        "color": "蓝",
+        "date": "2029-04-11",
+        "place": "宿舍",
+        "id": "L950092",
+        "order": "O960092"
+      },
+      {
+        "product": "文件袋",
+        "color": "蓝",
+        "date": "2029-04-15",
+        "place": "宿舍",
+        "id": "L950093",
+        "order": "O960093"
+      }
+    ],
+    "target": "L950090",
+    "other": "L950091",
+    "unique_change": {
+      "id": "L950091",
+      "field": "date",
+      "value": "2029-04-11"
+    },
+    "filter": {
+      "product": "透明收纳盒",
+      "date": "2029-04-15"
+    },
+    "short": "对，我选的是{v}那件。",
+    "switch": false,
+    "correction": "刚才选的那件不办，改退明细{id}，退这件。"
+  },
+  {
+    "pair": 210,
+    "kind": "place",
+    "arm": "unique",
+    "opening": "送到实验室的台式读卡器，请帮我申请退货。",
+    "items": [
+      {
+        "product": "台式读卡器",
+        "color": "蓝",
+        "date": "2029-04-14",
+        "place": "实验室",
+        "id": "L950100",
+        "order": "O960100"
+      },
+      {
+        "product": "台式读卡器",
+        "color": "蓝",
+        "date": "2029-04-11",
+        "place": "实验室",
+        "id": "L950101",
+        "order": "O960101"
+      },
+      {
+        "product": "台式读卡器",
+        "color": "蓝",
+        "date": "2029-04-14",
+        "place": "北门收发室",
+        "id": "L950102",
+        "order": "O960102"
+      },
+      {
+        "product": "文件袋",
+        "color": "蓝",
+        "date": "2029-04-14",
+        "place": "实验室",
+        "id": "L950103",
+        "order": "O960103"
+      }
+    ],
+    "target": "L950100",
+    "other": "L950101",
+    "unique_change": {
+      "id": "L950101",
+      "field": "place",
+      "value": "北门收发室"
+    },
+    "filter": {
+      "product": "台式读卡器",
+      "place": "实验室"
+    },
+    "short": "对，我选的是{v}那件。",
+    "switch": false,
+    "correction": "刚才选的那件不办，改退明细{id}，退这件。"
+  }
+]

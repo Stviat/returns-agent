@@ -1,0 +1,16 @@
+{
+  "cases_sha256": "c1ededaf767b6704ec019735faae7c5043c2d7a3ec59b97fd24b9a1b6cb2a578",
+  "count": 10,
+  "repeats": 1,
+  "source_sha256": {
+    "multi_orders.py": "5d7ab2bae9cf1eaf5c4494623f24c5e2b592f00e10ae6876cab6ec9e3ecd1840",
+    "candidate_tool.py": "0613c2a99e7bd4e174f2204353b4ea75e7dcdfda43432d2129d1e47b28a5f959",
+    "grounded_language.py": "da07ed27290218b6b5e43900e56d26d7dd52e0a5b93b98c546195eed3e143923",
+    "return_intent.py": "8c0667f96194f9296022b3b902ea6183a66a26dfb9e396c98008984f0c95841c",
+    "return_store.py": "d945af14706b97ebf9cfd18e3c287a7daa8c00e76e8363b008d6be9a5631bd1e",
+    "final_eval/blind_pairs.py": "2d47b65148434fc4b02674c687d712393e82689614c56abfcca745552872137b",
+    "final_eval/live_reliability.py": "8bf744375c0b0f170ebcfbe5eebf6ae32907bac1a7129e29c465d18c854fee3f"
+  },
+  "runner_sha256": "6a8a521752c11e4827c79c164f24cd27002aaeae632c4dfd8af948c26ebfbb60",
+  "note": "Fresh author-written cases; not external independent grading. Only the declared arm is executed."
+}

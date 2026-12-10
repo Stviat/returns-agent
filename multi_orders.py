@@ -1,9 +1,11 @@
 """多订单模拟工作台，复用原有的 SQLite 资格检查、确认、提交和撤销。"""
 import csv
+import hashlib
 from datetime import date, timedelta
 import os
 from pathlib import Path
 import re
+from time import perf_counter
 
 from fastapi import HTTPException
 from fastapi.responses import FileResponse
@@ -17,6 +19,7 @@ from candidate_tool import (answer_question, candidate_result, clarify, direct_i
 from hard100.scenes import ACTIONS, NO_TARGET, make_scene, messages, score
 from policy import Item
 from order_import import csv_items
+from return_intent import continuation_intent
 
 
 RETURN_OPENING = re.compile(
@@ -108,6 +111,8 @@ def register(app, store):
 
     @app.post("/orders/tasks/{task_id}/preview", summary="核对改口并生成订单建议")
     def preview(task_id: str, body: Preview):
+        started = perf_counter()
+        model_calls, model_seconds = 0, 0.0
         student = getattr(app.state,"student_infer",None)
         model = app.state.student_name if student else model_name()
         turn,question,state,change=store.begin_preview(task_id,body.message,body.version,offline=not model or body.offer_card)
@@ -125,7 +130,9 @@ def register(app, store):
                     keep["skip_field"] = decision["skip_field"]
                 if "_before_suffix" in decision:
                     keep["before_suffix"] = decision.pop("_before_suffix")
-            if body.offer_card and decision["action"] == "eligible" and decision["item"]:
+            if body.offer_card and decision["action"] in {"eligible", "select"} and decision["item"]:
+                # Preserve a verified referent for a repeated short request. This
+                # never confirms or submits; the latest card still needs a click.
                 keep = {**(keep or {}), "eligible_item": decision["item"]}
             item = decision["item"] if body.offer_card and decision["action"] == "select" else None
             version = store.finish_preview(task_id,turn,keep,card_item=item)
@@ -134,10 +141,22 @@ def register(app, store):
                 result["meaning"] = CHAT_REPLIES[decision["action"]]
             if item:
                 result["card"] = {"turn":turn, "version":version, "item_id":item}
+            result["trace"] = {
+                "trace_id":turn, "task_version":version, "model_calls":model_calls,
+                "model_seconds":round(model_seconds,6), "total_seconds":round(perf_counter()-started,6),
+                "decision_source":"model_with_backend_validation" if model_calls else "backend_rule",
+                "extraction_prompt_sha256":hashlib.sha256(extraction_messages("")[0]["content"].encode()).hexdigest(),
+                "application_written":False,
+            }
             return result
 
         utterance = body.message.strip()
-        if body.offer_card and (RETURN_THIS_ITEM.fullmatch(utterance) or RETURN_OPENING.fullmatch(utterance)):
+        intent = continuation_intent(utterance) if body.offer_card else None
+        if intent == "hold":
+            return finish({"action":"hold", "item":"", "meaning":ACTIONS["hold"]}, source="对话状态约束")
+        if intent == "consult" and eligible_item and not change:
+            return finish(lookup_item_request(("查资格", eligible_item, ""), state), source="订单候选查询")
+        if body.offer_card and (intent == "return" or RETURN_THIS_ITEM.fullmatch(utterance) or RETURN_OPENING.fullmatch(utterance)):
             if eligible_item and not change:
                 decision = lookup_item_request(("查找", eligible_item, ""), state)
                 return finish(decision, source="订单候选查询")
@@ -195,13 +214,19 @@ def register(app, store):
             return finish(decision)
         endpoint = os.getenv("RETURNS_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
         def ask(chat):
-            if student:
-                return student(chat)
-            payload={"model":model,"stream":False,"format":"json","think":False,"messages":chat,
-                     "options":{"temperature":0,"num_ctx":4096,"num_predict":128}}
-            response=httpx.post(endpoint+"/api/chat",json=payload,timeout=120)
-            response.raise_for_status()
-            return response.json()["message"]["content"]
+            nonlocal model_calls, model_seconds
+            began = perf_counter()
+            model_calls += 1
+            try:
+                if student:
+                    return student(chat)
+                payload={"model":model,"stream":False,"format":"json","think":False,"messages":chat,
+                         "options":{"temperature":0,"num_ctx":4096,"num_predict":128}}
+                response=httpx.post(endpoint+"/api/chat",json=payload,timeout=120)
+                response.raise_for_status()
+                return response.json()["message"]["content"]
+            finally:
+                model_seconds += perf_counter()-began
         def model_decision():
             decision=resolve(ask(extraction_messages(text)),state,text)
             if decision is not None:

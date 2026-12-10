@@ -4,6 +4,8 @@ import re
 from datetime import date
 
 from hard100.scenes import ACTIONS, qualification
+from return_intent import continuation_intent
+from grounded_language import parse_request
 
 FIELDS = ("商品", "颜色", "地址", "订单", "明细", "签收")
 IDENTIFIERS = {"O":"订单","L":"明细"}
@@ -38,6 +40,12 @@ def direct_item_request(message):
     if len(codes)!=1 or not codes[0][0].upper().startswith("L"):
         return None
     code=codes[0]
+    explicit_switch = re.fullmatch(
+        r"(?:(?:刚才|之前)(?:那个|那件|选的那件)(?:先)?不办[，,。]\s*)?"
+        r"(?:改选|换成|改退)(?:商品)?(?:明细号?)?\s*"+re.escape(code[0])+
+        r"(?:[，,]\s*(?:我想|我要)?退这件)?[。.!！]?", message.strip(), re.I)
+    if explicit_switch:
+        return "查找",code[0].upper(),""
     left=message[:code.start()].strip()
     right=message[code.end():].strip().rstrip("。.!！").strip()
     verb=re.match(r"^(?:(?:先等等|等一下|我把两件弄反了|之前选错了)[。！!，,\s]+)?"
@@ -84,6 +92,8 @@ def lookup_item_request(request,state):
 
 def changes_selection(message, state, question):
     # 只处理本轮用户原话；询问能否改选、明确表示不改，都保留原确认。
+    if continuation_intent(message) == "hold":
+        return True
     if re.search(r"(?:怎么|如何|能否|能不能|不能|能|可以|如果|假如|不用|不想|不要|不必|不打算)(?:再)?(?:改|换)|不改|不换",message):
         return False
     if re.search(r"改(?:退|选|成|为|主意|一下|一件)|换(?:退|成|一件|另一|那件)|还是退|"
@@ -119,7 +129,10 @@ def answer_question(question, state, message, change):
     if change:
         answer=re.sub(r"^(?:(?:等等|等一下)[，, ]*)?(?:改成|改选|改退|还是退|换成)(?:送到|寄到)?","",answer)
     answer=re.sub(r"^(?:对的|对|没错|是的|嗯)[，,\s]+|^(?:我记得很清楚|印象很清楚|确定了)[，,\s]*","",answer)
-    answer=re.sub(r"^(?:我说的是|我指的是|我选的是|我选|就是|就|选|是)","",answer).strip()
+    answer=re.sub(r"^(?:我说的是|我指的是|我选的是|我要的是|我需要的是|我选|就是|就|选|是)","",answer).strip()
+    # A selection tail is accepted only after the whole preceding answer has
+    # matched a value in the actual outstanding question.
+    answer=re.sub(r"[，,]\s*(?:先)?(?:选它|选这件|就这件)$", "", answer)
     # 顺序与界面列出的字段值一致。多个明细共享同一选项时仍需再区分。
     values=list(dict.fromkeys(r[field] for r in rows))
     ordinal=re.fullmatch(r"(?:第([一二三四五六七八九]|[1-9][0-9]*)(?:个|项)|([前后])者)",answer)
@@ -228,6 +241,7 @@ RECEIVED = rf"(?P<day>{WEEKDAY}|\d{{4}}-\d\d-\d\d)(?:那天)?(?:签收|收到|�
 
 def grounded_request(message, state, proposed, *, include_operation=False):
     """只在整句话能解析为一个退货请求时，从用户原话重新生成查询条件。"""
+    parsed = parse_request(message, state)
     text = message.strip().rstrip("。！？!?").strip()
     consult = re.search(r"(?:能不能退|能否退|可以退吗|能退吗|还能退么)$", text)
     operation = "查资格" if consult else "查找"
@@ -251,10 +265,14 @@ def grounded_request(message, state, proposed, *, include_operation=False):
               rf"(?:(?:配送到|送到|寄到|收在)(?P<地址>{options('地址')})的?那?(?:件|台|副)?)?"
               rf"(?:(?P<颜色>{options('颜色')})色的?)?(?P<商品>{options('商品')})")
     match = re.fullmatch(phrase, text.strip())
-    if not match:
+    if not match and not parsed:
         return None
-    filters = {k:v for k,v in match.groupdict().items() if v and k != "day"}
-    day = match["day"]
+    if parsed:
+        operation, fields = parsed
+    else:
+        fields = {k:v for k,v in match.groupdict().items() if v}
+    filters = {k:v for k,v in fields.items() if k != "day"}
+    day = fields.get("day")
     if day:
         filters["签收星期" if re.fullmatch(WEEKDAY, day) else "签收"] = day
     # 真编号或两方都提出但互相冲突的属性仍需核对。

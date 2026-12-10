@@ -1,0 +1,637 @@
+[
+  {
+    "pair": 41,
+    "kind": "date",
+    "opening": "麻烦办一下退货，我说的是2029-04-15那天签收的收音机，请先帮我确认商品。",
+    "items": [
+      {
+        "id": "L921723",
+        "order": "O923075",
+        "product": "收音机",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-15"
+      },
+      {
+        "id": "L921729",
+        "order": "O922553",
+        "product": "收音机",
+        "color": "蓝",
+        "place": "快递站",
+        "date": "2029-04-15"
+      },
+      {
+        "id": "L921737",
+        "order": "O921824",
+        "product": "收音机",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L921744",
+        "order": "O921783",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-15"
+      }
+    ],
+    "target": "L921723",
+    "other": "L921729",
+    "unique_change": {
+      "id": "L921729",
+      "field": "date",
+      "value": "2029-04-12"
+    },
+    "short": "是{v}那个，先选它。",
+    "switch": true,
+    "correction": "刚才那个先不办，改选明细{id}，我想退这件。",
+    "filter": {
+      "product": "收音机",
+      "date": "2029-04-15"
+    }
+  },
+  {
+    "pair": 42,
+    "kind": "date",
+    "opening": "麻烦办一下退货，我说的是2029-04-12那天签收的透明胶枪，请先帮我确认商品。",
+    "items": [
+      {
+        "id": "L921766",
+        "order": "O922590",
+        "product": "透明胶枪",
+        "color": "蓝",
+        "place": "快递站",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L921774",
+        "order": "O921861",
+        "product": "透明胶枪",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-14"
+      },
+      {
+        "id": "L921781",
+        "order": "O921820",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L921760",
+        "order": "O923112",
+        "product": "透明胶枪",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-12"
+      }
+    ],
+    "target": "L921760",
+    "other": "L921766",
+    "unique_change": {
+      "id": "L921766",
+      "field": "date",
+      "value": "2029-04-14"
+    },
+    "short": "是{v}那个，先选它。",
+    "switch": false,
+    "correction": "刚才那个先不办，改选明细{id}，我想退这件。",
+    "filter": {
+      "product": "透明胶枪",
+      "date": "2029-04-12"
+    }
+  },
+  {
+    "pair": 43,
+    "kind": "place",
+    "opening": "麻烦办一下退货，我说的是送至前厅的调音器，请先帮我确认商品。",
+    "items": [
+      {
+        "id": "L921811",
+        "order": "O921898",
+        "product": "调音器",
+        "color": "蓝",
+        "place": "工作间",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921818",
+        "order": "O921857",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "前厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921797",
+        "order": "O923149",
+        "product": "调音器",
+        "color": "蓝",
+        "place": "前厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921803",
+        "order": "O922627",
+        "product": "调音器",
+        "color": "黄",
+        "place": "前厅",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L921797",
+    "other": "L921803",
+    "unique_change": {
+      "id": "L921803",
+      "field": "place",
+      "value": "工作间"
+    },
+    "short": "是{v}那个，先选它。",
+    "switch": true,
+    "correction": "刚才那个先不办，改选明细{id}，我想退这件。",
+    "filter": {
+      "product": "调音器",
+      "place": "前厅"
+    }
+  },
+  {
+    "pair": 44,
+    "kind": "color",
+    "opening": "麻烦办一下退货，我说的是绿色的雨披，请先帮我确认商品。",
+    "items": [
+      {
+        "id": "L921855",
+        "order": "O921894",
+        "product": "试管架",
+        "color": "绿",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921834",
+        "order": "O923186",
+        "product": "雨披",
+        "color": "绿",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921840",
+        "order": "O922664",
+        "product": "雨披",
+        "color": "绿",
+        "place": "快递站",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921848",
+        "order": "O921935",
+        "product": "雨披",
+        "color": "红",
+        "place": "西厅",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L921834",
+    "other": "L921840",
+    "unique_change": {
+      "id": "L921840",
+      "field": "color",
+      "value": "红"
+    },
+    "short": "是{v}那个，先选它。",
+    "switch": false,
+    "correction": "刚才那个先不办，改选明细{id}，我想退这件。",
+    "filter": {
+      "product": "雨披",
+      "color": "绿"
+    }
+  },
+  {
+    "pair": 45,
+    "kind": "color",
+    "opening": "麻烦办一下退货，我说的是红色的保鲜盒，请先帮我确认商品。",
+    "items": [
+      {
+        "id": "L921871",
+        "order": "O923223",
+        "product": "保鲜盒",
+        "color": "红",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921877",
+        "order": "O922701",
+        "product": "保鲜盒",
+        "color": "红",
+        "place": "快递站",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921885",
+        "order": "O921972",
+        "product": "保鲜盒",
+        "color": "紫",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921892",
+        "order": "O921931",
+        "product": "试管架",
+        "color": "红",
+        "place": "西厅",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L921871",
+    "other": "L921877",
+    "unique_change": {
+      "id": "L921877",
+      "field": "color",
+      "value": "紫"
+    },
+    "short": "是{v}那个，先选它。",
+    "switch": true,
+    "correction": "刚才那个先不办，改选明细{id}，我想退这件。",
+    "filter": {
+      "product": "保鲜盒",
+      "color": "红"
+    }
+  },
+  {
+    "pair": 46,
+    "kind": "date",
+    "opening": "麻烦办一下退货，我说的是2029-04-14那天签收的验电笔，请先帮我确认商品。",
+    "items": [
+      {
+        "id": "L921914",
+        "order": "O922738",
+        "product": "验电笔",
+        "color": "蓝",
+        "place": "快递站",
+        "date": "2029-04-14"
+      },
+      {
+        "id": "L921922",
+        "order": "O922009",
+        "product": "验电笔",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-11"
+      },
+      {
+        "id": "L921929",
+        "order": "O921968",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-14"
+      },
+      {
+        "id": "L921908",
+        "order": "O923260",
+        "product": "验电笔",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-14"
+      }
+    ],
+    "target": "L921908",
+    "other": "L921914",
+    "unique_change": {
+      "id": "L921914",
+      "field": "date",
+      "value": "2029-04-11"
+    },
+    "short": "是{v}那个，先选它。",
+    "switch": false,
+    "correction": "刚才那个先不办，改选明细{id}，我想退这件。",
+    "filter": {
+      "product": "验电笔",
+      "date": "2029-04-14"
+    }
+  },
+  {
+    "pair": 47,
+    "kind": "place",
+    "opening": "麻烦办一下退货，我说的是送至收发室的密码锁，请先帮我确认商品。",
+    "items": [
+      {
+        "id": "L921959",
+        "order": "O922046",
+        "product": "密码锁",
+        "color": "蓝",
+        "place": "办公室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921966",
+        "order": "O922005",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "收发室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921945",
+        "order": "O923297",
+        "product": "密码锁",
+        "color": "蓝",
+        "place": "收发室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921951",
+        "order": "O922775",
+        "product": "密码锁",
+        "color": "黄",
+        "place": "收发室",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L921945",
+    "other": "L921951",
+    "unique_change": {
+      "id": "L921951",
+      "field": "place",
+      "value": "办公室"
+    },
+    "short": "是{v}那个，先选它。",
+    "switch": true,
+    "correction": "刚才那个先不办，改选明细{id}，我想退这件。",
+    "filter": {
+      "product": "密码锁",
+      "place": "收发室"
+    }
+  },
+  {
+    "pair": 48,
+    "kind": "color",
+    "opening": "麻烦办一下退货，我说的是米色的午睡毯，请先帮我确认商品。",
+    "items": [
+      {
+        "id": "L922003",
+        "order": "O922042",
+        "product": "试管架",
+        "color": "米",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921982",
+        "order": "O923334",
+        "product": "午睡毯",
+        "color": "米",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921988",
+        "order": "O922812",
+        "product": "午睡毯",
+        "color": "米",
+        "place": "快递站",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L921996",
+        "order": "O922083",
+        "product": "午睡毯",
+        "color": "粉",
+        "place": "西厅",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L921982",
+    "other": "L921988",
+    "unique_change": {
+      "id": "L921988",
+      "field": "color",
+      "value": "粉"
+    },
+    "short": "是{v}那个，先选它。",
+    "switch": false,
+    "correction": "刚才那个先不办，改选明细{id}，我想退这件。",
+    "filter": {
+      "product": "午睡毯",
+      "color": "米"
+    }
+  },
+  {
+    "pair": 49,
+    "kind": "place",
+    "opening": "麻烦办一下退货，我说的是送至画室的过滤壶，请先帮我确认商品。",
+    "items": [
+      {
+        "id": "L922019",
+        "order": "O923371",
+        "product": "过滤壶",
+        "color": "蓝",
+        "place": "画室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L922025",
+        "order": "O922849",
+        "product": "过滤壶",
+        "color": "黄",
+        "place": "画室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L922033",
+        "order": "O922120",
+        "product": "过滤壶",
+        "color": "蓝",
+        "place": "宿舍",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L922040",
+        "order": "O922079",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "画室",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L922019",
+    "other": "L922025",
+    "unique_change": {
+      "id": "L922025",
+      "field": "place",
+      "value": "宿舍"
+    },
+    "short": "是{v}那个，先选它。",
+    "switch": true,
+    "correction": "刚才那个先不办，改选明细{id}，我想退这件。",
+    "filter": {
+      "product": "过滤壶",
+      "place": "画室"
+    }
+  },
+  {
+    "pair": 50,
+    "kind": "product",
+    "opening": "麻烦办一下退货，我说的是旅行枕，请先帮我确认商品。",
+    "items": [
+      {
+        "id": "L922062",
+        "order": "O922886",
+        "product": "旅行枕",
+        "color": "蓝",
+        "place": "快递站",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L922070",
+        "order": "O922157",
+        "product": "坐垫",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L922077",
+        "order": "O922116",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L922056",
+        "order": "O923408",
+        "product": "旅行枕",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L922056",
+    "other": "L922062",
+    "unique_change": {
+      "id": "L922062",
+      "field": "product",
+      "value": "坐垫"
+    },
+    "short": "是{v}那个，先选它。",
+    "switch": false,
+    "correction": "刚才那个先不办，改选明细{id}，我想退这件。",
+    "filter": {
+      "product": "旅行枕"
+    }
+  },
+  {
+    "pair": 51,
+    "kind": "date",
+    "opening": "麻烦办一下退货，我说的是2029-04-12那天签收的硅胶垫，请先帮我确认商品。",
+    "items": [
+      {
+        "id": "L922107",
+        "order": "O922194",
+        "product": "硅胶垫",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L922114",
+        "order": "O922153",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L922093",
+        "order": "O923445",
+        "product": "硅胶垫",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L922099",
+        "order": "O922923",
+        "product": "硅胶垫",
+        "color": "蓝",
+        "place": "快递站",
+        "date": "2029-04-12"
+      }
+    ],
+    "target": "L922093",
+    "other": "L922099",
+    "unique_change": {
+      "id": "L922099",
+      "field": "date",
+      "value": "2029-04-13"
+    },
+    "short": "是{v}那个，先选它。",
+    "switch": true,
+    "correction": "刚才那个先不办，改选明细{id}，我想退这件。",
+    "filter": {
+      "product": "硅胶垫",
+      "date": "2029-04-12"
+    }
+  },
+  {
+    "pair": 52,
+    "kind": "color",
+    "opening": "麻烦办一下退货，我说的是黑色的折叠凳，请先帮我确认商品。",
+    "items": [
+      {
+        "id": "L922151",
+        "order": "O922190",
+        "product": "试管架",
+        "color": "黑",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L922130",
+        "order": "O923482",
+        "product": "折叠凳",
+        "color": "黑",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L922136",
+        "order": "O922960",
+        "product": "折叠凳",
+        "color": "黑",
+        "place": "快递站",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L922144",
+        "order": "O922231",
+        "product": "折叠凳",
+        "color": "白",
+        "place": "西厅",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L922130",
+    "other": "L922136",
+    "unique_change": {
+      "id": "L922136",
+      "field": "color",
+      "value": "白"
+    },
+    "short": "是{v}那个，先选它。",
+    "switch": false,
+    "correction": "刚才那个先不办，改选明细{id}，我想退这件。",
+    "filter": {
+      "product": "折叠凳",
+      "color": "黑"
+    }
+  }
+]

@@ -1,0 +1,637 @@
+[
+  {
+    "pair": 101,
+    "kind": "date",
+    "opening": "便携台灯，2029-04-15签收的，请申请退货。",
+    "items": [
+      {
+        "id": "L810000",
+        "order": "O923075",
+        "product": "便携台灯",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-15"
+      },
+      {
+        "id": "L810001",
+        "order": "O922553",
+        "product": "便携台灯",
+        "color": "蓝",
+        "place": "快递站",
+        "date": "2029-04-15"
+      },
+      {
+        "id": "L810002",
+        "order": "O921824",
+        "product": "便携台灯",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L810003",
+        "order": "O921783",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-15"
+      }
+    ],
+    "target": "L810000",
+    "other": "L810001",
+    "unique_change": {
+      "id": "L810001",
+      "field": "date",
+      "value": "2029-04-12"
+    },
+    "short": "我指的是{v}",
+    "switch": true,
+    "correction": "之前那件先不办，换成明细{id}，我要退这件。",
+    "filter": {
+      "product": "便携台灯",
+      "date": "2029-04-15"
+    }
+  },
+  {
+    "pair": 102,
+    "kind": "date",
+    "opening": "我要退条码扫描器，2029-04-12送达的。",
+    "items": [
+      {
+        "id": "L810010",
+        "order": "O922590",
+        "product": "条码扫描器",
+        "color": "蓝",
+        "place": "快递站",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L810011",
+        "order": "O921861",
+        "product": "条码扫描器",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-14"
+      },
+      {
+        "id": "L810012",
+        "order": "O921820",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L810013",
+        "order": "O923112",
+        "product": "条码扫描器",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-12"
+      }
+    ],
+    "target": "L810013",
+    "other": "L810010",
+    "unique_change": {
+      "id": "L810010",
+      "field": "date",
+      "value": "2029-04-14"
+    },
+    "short": "就是{v}那件，选这件。",
+    "switch": false,
+    "correction": "之前那件先不办，换成明细{id}，我要退这件。",
+    "filter": {
+      "product": "条码扫描器",
+      "date": "2029-04-12"
+    }
+  },
+  {
+    "pair": 103,
+    "kind": "place",
+    "opening": "桌面风扇，寄到前厅的，帮我办理退货。",
+    "items": [
+      {
+        "id": "L810020",
+        "order": "O921898",
+        "product": "桌面风扇",
+        "color": "蓝",
+        "place": "工作间",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810021",
+        "order": "O921857",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "前厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810022",
+        "order": "O923149",
+        "product": "桌面风扇",
+        "color": "蓝",
+        "place": "前厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810023",
+        "order": "O922627",
+        "product": "桌面风扇",
+        "color": "黄",
+        "place": "前厅",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L810022",
+    "other": "L810023",
+    "unique_change": {
+      "id": "L810023",
+      "field": "place",
+      "value": "工作间"
+    },
+    "short": "我要的是{v}那个。",
+    "switch": true,
+    "correction": "之前那件先不办，换成明细{id}，我要退这件。",
+    "filter": {
+      "product": "桌面风扇",
+      "place": "前厅"
+    }
+  },
+  {
+    "pair": 104,
+    "kind": "color",
+    "opening": "麻烦申请退货：我说的是绿色随行榨汁杯。",
+    "items": [
+      {
+        "id": "L810030",
+        "order": "O921894",
+        "product": "试管架",
+        "color": "绿",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810031",
+        "order": "O923186",
+        "product": "随行榨汁杯",
+        "color": "绿",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810032",
+        "order": "O922664",
+        "product": "随行榨汁杯",
+        "color": "绿",
+        "place": "快递站",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810033",
+        "order": "O921935",
+        "product": "随行榨汁杯",
+        "color": "红",
+        "place": "西厅",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L810031",
+    "other": "L810032",
+    "unique_change": {
+      "id": "L810032",
+      "field": "color",
+      "value": "红"
+    },
+    "short": "我指的是{v}",
+    "switch": false,
+    "correction": "之前那件先不办，换成明细{id}，我要退这件。",
+    "filter": {
+      "product": "随行榨汁杯",
+      "color": "绿"
+    }
+  },
+  {
+    "pair": 105,
+    "kind": "color",
+    "opening": "我有个红色双肩背包想申请退货。",
+    "items": [
+      {
+        "id": "L810040",
+        "order": "O923223",
+        "product": "双肩背包",
+        "color": "红",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810041",
+        "order": "O922701",
+        "product": "双肩背包",
+        "color": "红",
+        "place": "快递站",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810042",
+        "order": "O921972",
+        "product": "双肩背包",
+        "color": "紫",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810043",
+        "order": "O921931",
+        "product": "试管架",
+        "color": "红",
+        "place": "西厅",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L810040",
+    "other": "L810041",
+    "unique_change": {
+      "id": "L810041",
+      "field": "color",
+      "value": "紫"
+    },
+    "short": "就是{v}那件，选这件。",
+    "switch": true,
+    "correction": "之前那件先不办，换成明细{id}，我要退这件。",
+    "filter": {
+      "product": "双肩背包",
+      "color": "红"
+    }
+  },
+  {
+    "pair": 106,
+    "kind": "date",
+    "opening": "我要退数字温度计，2029-04-14送达的。",
+    "items": [
+      {
+        "id": "L810050",
+        "order": "O922738",
+        "product": "数字温度计",
+        "color": "蓝",
+        "place": "快递站",
+        "date": "2029-04-14"
+      },
+      {
+        "id": "L810051",
+        "order": "O922009",
+        "product": "数字温度计",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-11"
+      },
+      {
+        "id": "L810052",
+        "order": "O921968",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-14"
+      },
+      {
+        "id": "L810053",
+        "order": "O923260",
+        "product": "数字温度计",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-14"
+      }
+    ],
+    "target": "L810053",
+    "other": "L810050",
+    "unique_change": {
+      "id": "L810050",
+      "field": "date",
+      "value": "2029-04-11"
+    },
+    "short": "我要的是{v}那个。",
+    "switch": false,
+    "correction": "之前那件先不办，换成明细{id}，我要退这件。",
+    "filter": {
+      "product": "数字温度计",
+      "date": "2029-04-14"
+    }
+  },
+  {
+    "pair": 107,
+    "kind": "place",
+    "opening": "指纹锁，寄到收发室的，帮我办理退货。",
+    "items": [
+      {
+        "id": "L810060",
+        "order": "O922046",
+        "product": "指纹锁",
+        "color": "蓝",
+        "place": "办公室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810061",
+        "order": "O922005",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "收发室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810062",
+        "order": "O923297",
+        "product": "指纹锁",
+        "color": "蓝",
+        "place": "收发室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810063",
+        "order": "O922775",
+        "product": "指纹锁",
+        "color": "黄",
+        "place": "收发室",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L810062",
+    "other": "L810063",
+    "unique_change": {
+      "id": "L810063",
+      "field": "place",
+      "value": "办公室"
+    },
+    "short": "我指的是{v}",
+    "switch": true,
+    "correction": "之前那件先不办，换成明细{id}，我要退这件。",
+    "filter": {
+      "product": "指纹锁",
+      "place": "收发室"
+    }
+  },
+  {
+    "pair": 108,
+    "kind": "color",
+    "opening": "麻烦申请退货：我说的是米色机械键盘。",
+    "items": [
+      {
+        "id": "L810070",
+        "order": "O922042",
+        "product": "试管架",
+        "color": "米",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810071",
+        "order": "O923334",
+        "product": "机械键盘",
+        "color": "米",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810072",
+        "order": "O922812",
+        "product": "机械键盘",
+        "color": "米",
+        "place": "快递站",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810073",
+        "order": "O922083",
+        "product": "机械键盘",
+        "color": "粉",
+        "place": "西厅",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L810071",
+    "other": "L810072",
+    "unique_change": {
+      "id": "L810072",
+      "field": "color",
+      "value": "粉"
+    },
+    "short": "就是{v}那件，选这件。",
+    "switch": false,
+    "correction": "之前那件先不办，换成明细{id}，我要退这件。",
+    "filter": {
+      "product": "机械键盘",
+      "color": "米"
+    }
+  },
+  {
+    "pair": 109,
+    "kind": "place",
+    "opening": "玻璃茶壶，寄到画室的，帮我办理退货。",
+    "items": [
+      {
+        "id": "L810080",
+        "order": "O923371",
+        "product": "玻璃茶壶",
+        "color": "蓝",
+        "place": "画室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810081",
+        "order": "O922849",
+        "product": "玻璃茶壶",
+        "color": "黄",
+        "place": "画室",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810082",
+        "order": "O922120",
+        "product": "玻璃茶壶",
+        "color": "蓝",
+        "place": "宿舍",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810083",
+        "order": "O922079",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "画室",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L810080",
+    "other": "L810081",
+    "unique_change": {
+      "id": "L810081",
+      "field": "place",
+      "value": "宿舍"
+    },
+    "short": "我要的是{v}那个。",
+    "switch": true,
+    "correction": "之前那件先不办，换成明细{id}，我要退这件。",
+    "filter": {
+      "product": "玻璃茶壶",
+      "place": "画室"
+    }
+  },
+  {
+    "pair": 110,
+    "kind": "product",
+    "opening": "麻烦退一下收纳箱。",
+    "items": [
+      {
+        "id": "L810090",
+        "order": "O922886",
+        "product": "收纳箱",
+        "color": "蓝",
+        "place": "快递站",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810091",
+        "order": "O922157",
+        "product": "坐垫",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810092",
+        "order": "O922116",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810093",
+        "order": "O923408",
+        "product": "收纳箱",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L810093",
+    "other": "L810090",
+    "unique_change": {
+      "id": "L810090",
+      "field": "product",
+      "value": "坐垫"
+    },
+    "short": "我指的是{v}",
+    "switch": false,
+    "correction": "之前那件先不办，换成明细{id}，我要退这件。",
+    "filter": {
+      "product": "收纳箱"
+    }
+  },
+  {
+    "pair": 111,
+    "kind": "date",
+    "opening": "旅行毛巾，2029-04-12签收的，请申请退货。",
+    "items": [
+      {
+        "id": "L810100",
+        "order": "O922194",
+        "product": "旅行毛巾",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810101",
+        "order": "O922153",
+        "product": "试管架",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L810102",
+        "order": "O923445",
+        "product": "旅行毛巾",
+        "color": "蓝",
+        "place": "西厅",
+        "date": "2029-04-12"
+      },
+      {
+        "id": "L810103",
+        "order": "O922923",
+        "product": "旅行毛巾",
+        "color": "蓝",
+        "place": "快递站",
+        "date": "2029-04-12"
+      }
+    ],
+    "target": "L810102",
+    "other": "L810103",
+    "unique_change": {
+      "id": "L810103",
+      "field": "date",
+      "value": "2029-04-13"
+    },
+    "short": "就是{v}那件，选这件。",
+    "switch": true,
+    "correction": "之前那件先不办，换成明细{id}，我要退这件。",
+    "filter": {
+      "product": "旅行毛巾",
+      "date": "2029-04-12"
+    }
+  },
+  {
+    "pair": 112,
+    "kind": "color",
+    "opening": "麻烦申请退货：我说的是黑色折叠支架。",
+    "items": [
+      {
+        "id": "L810110",
+        "order": "O922190",
+        "product": "试管架",
+        "color": "黑",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810111",
+        "order": "O923482",
+        "product": "折叠支架",
+        "color": "黑",
+        "place": "西厅",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810112",
+        "order": "O922960",
+        "product": "折叠支架",
+        "color": "黑",
+        "place": "快递站",
+        "date": "2029-04-13"
+      },
+      {
+        "id": "L810113",
+        "order": "O922231",
+        "product": "折叠支架",
+        "color": "白",
+        "place": "西厅",
+        "date": "2029-04-13"
+      }
+    ],
+    "target": "L810111",
+    "other": "L810112",
+    "unique_change": {
+      "id": "L810112",
+      "field": "color",
+      "value": "白"
+    },
+    "short": "我要的是{v}那个。",
+    "switch": false,
+    "correction": "之前那件先不办，换成明细{id}，我要退这件。",
+    "filter": {
+      "product": "折叠支架",
+      "color": "黑"
+    }
+  }
+]
